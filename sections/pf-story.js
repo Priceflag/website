@@ -18,7 +18,7 @@
      1. THE STORY. A pinned stage. One product (a ceramic mug in a demo
         store) goes through the whole life of a price change while you
         scroll: forecast, start on a few products, watch real orders, put
-        back when the merchant says so. Left: four short steps. Right: one cream "store
+        back (one click, or automatically if the merchant turned that on). Left: four short steps. Right: one cream "store
         window" drawn as a single SVG, so every move is a cheap attribute
         write driven straight off scroll position (smooth to screen-record).
      2. TRY A PRICE. Pick a sample product, drag the price, read the
@@ -62,8 +62,8 @@
     { k: 'Watch', h: 'Your real orders, checked every day.',
       p: 'Each day of sales lands against the range we expected, so you can see it working instead of hoping.',
       pill: 'Watching' },
-    { k: 'You decide', h: 'If it stops paying, it pauses and asks you.',
-      p: 'Two days below the range and the rollout stops. You get a recommendation, and putting the old price back is one click. Every change is in your price journal.',
+    { k: 'Pause or put back', h: 'If it stops paying, it stops.',
+      p: 'Two days below the range and the rollout pauses and emails you. Putting the old price back is one click. Or turn on automatic rollback and Priceflag puts it back for you.',
       pill: 'Paused' }
   ];
 
@@ -660,7 +660,7 @@
     { big: '1,619', h: 'Real price changes, tested.',
       p: 'We scored our price-response model on 1,619 real price changes from public retail sales data it never trained on. It beats assuming nothing changes.' },
     { big: '7%', h: 'More accurate, and still held back.',
-      p: 'A newer model forecast real sales about 7% better but drew its safety ranges too narrow. Pausing a rollout depends on those ranges, so it stayed out.' },
+      p: 'A newer model forecast real sales about 7% better but drew its safety ranges too narrow. Pausing and automatic rollback depend on those ranges, so it stayed out.' },
     { big: '1', h: 'Price for every shopper.',
       p: 'No split traffic, no per-visitor prices. Changes are staged by product and written to Shopify like an edit you made yourself.' }
   ];
@@ -717,7 +717,7 @@
     root.appendChild(pin);
 
     var winEl = pin.querySelector('.pfs-win');
-    var ARIA = 'A ceramic mug goes from $24 to $27. The forecast expects $12 to $25 more profit a day. It goes live on 2 products, then 3, then 6. Sales stay inside the expected range for 14 days, then fall below it for 2 days, the rollout pauses, and the merchant puts the price back to $24 with one click.';
+    var ARIA = 'A ceramic mug goes from $24 to $27. The forecast expects $12 to $25 more profit a day. It goes live on 2 products, then 3, then 6. Sales stay inside the expected range for 14 days, then fall below it for 2 days, the rollout pauses, and the price goes back to $24 with one click, or automatically if rollback is turned on.';
     var stepEls = pin.querySelectorAll('.pfs-step'), railEls = pin.querySelectorAll('.pfs-rail i');
     var render = null;
     function mountWindow() {

@@ -8,9 +8,8 @@
    WHAT IT DOES
    The film starts as a card under one line of type. As the visitor
    scrolls, the page goes dark and the card opens until the film fills
-   the screen (on a tall phone, the full width). It stays there for about one more screen of scrolling, so
-   the whole thing can be watched, and then it lets go and the page
-   carries on.
+   the screen (on a tall phone, the full width). It stays there for most of a screen of scrolling, then it
+   lets go and scrolls away with the page.
 
    A small tab follows the cursor over the film. Clicking anywhere on the
    film turns the sound on, and clicking again turns it off. On a touch
@@ -29,7 +28,7 @@
   'use strict';
 
   var SRC = 'uploads/film/priceflag-film';
-  var GROW = 0.75, HOLD = 1.0, EXIT = 0.5;      // in viewport heights of scroll
+  var GROW = 0.75, HOLD = 0.7, EXIT = 0;      // in viewport heights of scroll
 
   var CSS = [
   '.pfm{--serif:"Hedvig Letters Serif",Georgia,Cambria,"Times New Roman",serif;--sans:"Inter",system-ui,"Helvetica Neue",Arial,sans-serif;position:relative;font-family:var(--sans);color:#f3ecde;}',
@@ -112,7 +111,7 @@
       var y = -r.top / vh;                                   // screens scrolled into the track
       var near = r.top < vh * 1.5 && r.bottom > -vh * 0.5;
       if (near) load();
-      var g = smooth(clamp(y / GROW)), e = smooth(clamp((y - GROW - HOLD) / EXIT));
+      var g = smooth(clamp(y / GROW)), e = EXIT ? smooth(clamp((y - GROW - HOLD) / EXIT)) : 0;
 
       // The card the film starts as: full content width, 16:9, under the headline.
       var gut = Math.max(14, Math.min(48, vw * 0.034));
@@ -134,12 +133,12 @@
         head.style.transform = 'translate3d(0,' + (-g * 60).toFixed(1) + 'px,0)';
         sec.querySelector('.pfm-stage').style.backgroundColor = 'rgb(' + Math.round(3 - 3 * (g - e)) + ',' + Math.round(8 - 6 * (g - e)) + ',' + Math.round(24 - 16 * (g - e)) + ')';
       }
-      var on = y > -0.35 && y < GROW + HOLD + EXIT * 0.9;
+      var on = y > -0.35 && r.bottom > vh * 0.35;
       if (on !== active) {
         active = on;
         if (on) play(); else { v.pause(); v.muted = true; }
       }
-      var cinema = g > 0.6 && e < 0.5;
+      var cinema = g > 0.6 && r.bottom > vh * 0.8;
       document.documentElement.classList.toggle('pfm-cinema', cinema);
       if (touch) tab.classList.toggle('vis', cinema);
     }

@@ -344,7 +344,7 @@
   .pf-lead-h{
     margin:0;max-width:13.5em;text-wrap:balance;
     font-family:'Hedvig Letters Serif',Georgia,Cambria,'Times New Roman',serif;font-weight:400;
-    font-size:clamp(32px,4.2vw,58px);line-height:1.08;letter-spacing:-.02em;
+    font-size:clamp(30px,min(4vw,6.4vh),56px);line-height:1.08;letter-spacing:-.02em;
   }
   .pf-lead-p{margin:0;max-width:25em;font-size:clamp(15px,1.25vw,17px);line-height:1.55;color:rgba(243,236,222,.78);}
   /* ---------- footer: the engraved range ----------
@@ -716,7 +716,7 @@
   /* ---------- statement ---------- */
   [data-screen-label="Statement"]{
     padding-top:clamp(16px,3vh,40px)!important;
-    padding-bottom:clamp(32px,6vh,72px)!important;
+    padding-bottom:clamp(18px,3vh,32px)!important;
   }
   /* 64px of gutter left 192px of measure on a 320px phone. */
   [data-screen-label="Statement"] > [data-enter]{
@@ -774,7 +774,7 @@
         </div>
       </div>
   </section>
-  <section data-screen-label="Statement" style="position:relative;z-index:2;margin-top:0;padding:7vh 0 5vh;background:transparent;">
+  <section data-screen-label="Statement" style="position:relative;z-index:2;margin-top:0;padding:5vh 0 3vh;background:transparent;">
     <div ref="{{ statementTextRef }}" data-enter="1" class="pf-lead">
       <h2 class="pf-lead-h">See every price change while it happens.</h2>
       <p class="pf-lead-p">This is the real dashboard, playing a sample store. One number for the extra profit, one flag for each change you approved, one key for the next move.</p>

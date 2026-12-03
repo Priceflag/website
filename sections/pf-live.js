@@ -96,6 +96,9 @@
   ' --ease:cubic-bezier(.22,1,.36,1);position:relative;box-sizing:border-box;padding:0 clamp(14px,3.4vw,48px) clamp(40px,6vw,88px);font-family:var(--sans);color:#f3ecde;}',
   '.pfl *{box-sizing:border-box;}',
   '.pfl-in{max-width:1344px;margin:0 auto;}',
+  /* Wide screens: the headline above and the whole window fit in one screen,
+     so the window is sized from the height that is left, not the width. */
+  '@media (min-width:900px){.pfl-stage{padding-top:clamp(24px,5vh,48px)!important;padding-bottom:clamp(18px,3.4vh,30px)!important;}.pfl-app{width:100%;max-width:max(640px,calc((100vh - 370px) * 1.6));max-width:max(640px,calc((100svh - 370px) * 1.6));margin:0 auto;}}',
   /* stage */
   '.pfl-stage{position:relative;border-radius:clamp(18px,2.2vw,30px);overflow:hidden;padding:clamp(16px,5.4vw,78px) clamp(10px,5.4vw,78px) clamp(12px,2vw,26px);background:#0a1330;isolation:isolate;}',
   '.pfl-paint{position:absolute;inset:-3%;z-index:-2;background:url(uploads/paint/cloud-sea.webp) center 42%/cover no-repeat;animation:pflDrift 46s ease-in-out infinite alternate;}',

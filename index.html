@@ -134,9 +134,7 @@
 }
 </script>
 <script src="./support.js" defer></script>
-<script src="./sections/pf-compare.js" defer></script>
-<script src="./sections/pf-demo.js" defer></script>
-<script src="./sections/pf-workflow.js" defer></script>
+<script src="./sections/pf-story.js" defer></script>
 <script src="./sections/pf-faq.js" defer></script>
 <script src="./sections/pf-hero-logos.js" defer></script>
 </head>
@@ -853,9 +851,7 @@
   </section>
   <!-- Each module builds its own DOM inside its host. -->
   <section data-screen-label="Sections" style="position:relative;z-index:2;background:#030818;">
-    <div ref="{{ compareRef }}"  data-pf-section="compare"></div>
-    <div ref="{{ simRef }}"      data-pf-section="sim"></div>
-    <div ref="{{ workflowRef }}" data-pf-section="workflow"></div>
+    <div ref="{{ simRef }}"      data-pf-section="story"></div>
     <div ref="{{ faqRef }}"      data-pf-section="faq"></div>
   </section>
 
@@ -911,8 +907,7 @@ class Component extends DCLogic {
   heroImgRef = React.createRef(); heroContentRef = React.createRef();
   heroDimRef = React.createRef();
   statementTextRef = React.createRef(); footerInnerRef = React.createRef();
-  compareRef = React.createRef(); simRef = React.createRef();
-  workflowRef = React.createRef();
+  simRef = React.createRef();
   faqRef = React.createRef();
   heroLogosRef = React.createRef(); heroCardRef = React.createRef();
 
@@ -976,7 +971,7 @@ class Component extends DCLogic {
     const copy = this.heroContentRef.current;
     const stmt = this.statementTextRef.current;
     const foot = this.footerInnerRef.current;
-    // pf-workflow paints the statement solid, which scrolls up as a bar.
+    // A section module may paint the statement solid, which scrolls up as a bar.
     // Keep that section clear so the fixed scrim is what darkens the field.
     const stmtSec = stmt && stmt.parentElement;
     if (stmtSec && !this._stmtClear) {
@@ -1089,17 +1084,14 @@ class Component extends DCLogic {
 
   _in = (root, sel) => (root && root.querySelector ? root.querySelector(sel) : null);
 
-  /* The simulation is the one target that is not a place on the page but a
-     place in a story. It pins itself and reads its own progress straight off
-     its layout box: p = -rect.top / (height - viewport). At its exact top p is
-     0 — and act 1's copy fades IN across the first 2% of p, so p=0 is a stage
-     with nothing written on it. So aim at a progress, not at an edge: a hair
-     past the fade-in, a fifth of the way through act 1, curtain already up.
-     No nav offset here — the stage is pinned under the nav by design and the
-     module hit-tests the nav's band out of its own drawing area. */
-  SIM_P = 0.035;
+  /* The story (sections/pf-story.js) pins its stage and reads progress off
+     its pinned block: p = -rect.top / (height - viewport). Land a hair past
+     p=0 so the stage is pinned and the first step is already on screen. No nav
+     offset: the stage pads itself below the nav. */
+  SIM_P = 0.02;
   _simTarget = () => {
-    const el = this.simRef.current;
+    const host = this.simRef.current;
+    const el = host && host.querySelector ? (host.querySelector('[data-pfs-pin]') || host) : null;
     if (!el || !el.getBoundingClientRect) return null;
     const r = el.getBoundingClientRect();
     const span = r.height - (window.innerHeight || 0);
@@ -1119,7 +1111,7 @@ class Component extends DCLogic {
       case 'about':    return this._navTarget(this.statementTextRef.current);
       case 'demo':     return this._simTarget();
       case 'workflow':
-      case 'how-it-works': return this._navTarget(this.workflowRef.current);
+      case 'how-it-works': return this._simTarget();
       // Marquee and accordion are two halves of one module; the label is the
       // marquee's first painted line, the accordion starts at .pff-faq-sec.
       case 'partners': return this._navTarget(this._in(faq, '.pff-mq-label') || this._in(faq, '.pff-mq') || faq);
@@ -1273,9 +1265,7 @@ class Component extends DCLogic {
     // in the list and lost the race in the wild. So keep retrying instead.
     this.sectionCleanups = [];
     this.pendingMounts = [
-      ['initPfCompare', this.compareRef],
-      ['initPfDemo', this.simRef],
-      ['initPfWorkflow', this.workflowRef],
+      ['initPfStory', this.simRef],
       ['initPfFaq', this.faqRef],
       ['initPfHeroLogos', this.heroLogosRef]
     ];
@@ -1328,8 +1318,7 @@ class Component extends DCLogic {
       scrollerRef: this.scrollerRef,
       heroImgRef: this.heroImgRef, heroContentRef: this.heroContentRef, heroDimRef: this.heroDimRef, onScroll: this.onScroll,
       statementTextRef: this.statementTextRef, footerInnerRef: this.footerInnerRef,
-      compareRef: this.compareRef, simRef: this.simRef,
-      workflowRef: this.workflowRef,
+      simRef: this.simRef,
       faqRef: this.faqRef,
       heroLogosRef: this.heroLogosRef, heroCardRef: this.heroCardRef
     };

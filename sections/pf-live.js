@@ -102,7 +102,8 @@
   '.pfl-stage::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(3,8,24,.36),rgba(3,8,24,0) 26%,rgba(3,8,24,0) 70%,rgba(3,8,24,.34));pointer-events:none;}',
   '@keyframes pflDrift{from{transform:scale(1) translate3d(0,0,0);}to{transform:scale(1.07) translate3d(-1.2%,-1%,0);}}',
   /* the playback strip under the window */
-  '.pfl-scrub{display:flex;align-items:center;gap:14px;margin-top:clamp(12px,2vw,26px);}',
+  /* No playback controls on the page: the walkthrough just plays. The scrubber stays in the markup, hidden, because it keeps the scene timing. */
+  '.pfl-scrub{display:none;}',
   '.pfl-pp{appearance:none;border:0;margin:0;padding:0;cursor:pointer;flex:none;width:36px;height:36px;border-radius:999px;display:flex;align-items:center;justify-content:center;background:rgba(3,8,24,.5);box-shadow:inset 0 0 0 1px rgba(243,236,222,.16);transition:background-color .25s ease;}',
   '.pfl-pp:hover{background:rgba(3,8,24,.8);}',
   '.pfl-segs{flex:1;display:flex;gap:5px;}',

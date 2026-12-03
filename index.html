@@ -347,120 +347,108 @@
     font-size:clamp(32px,4.2vw,58px);line-height:1.08;letter-spacing:-.02em;
   }
   .pf-lead-p{margin:0;max-width:25em;font-size:clamp(15px,1.25vw,17px);line-height:1.55;color:rgba(243,236,222,.78);}
-  /* ---------- footer: the paper ridge ----------
-     Cream paper, ink type, and the dashboard's own ridge run full width with
-     the climber walking it (sections/pf-ridge.js). Everything is in the
-     stylesheet rather than inline because the dc runtime truncates inline
-     style attribute values at the first comma. */
-  .pf-foot{box-shadow:0 50vh 0 0 #f3ecde;
+  /* ---------- footer: the engraved range ----------
+     Lime paper with rounded shoulders, the wordmark set large, a short list
+     of links, and an engraved mountain range along the bottom whose skyline
+     climbs to a flag (sections/pf-ridge.js). Everything is in the stylesheet
+     rather than inline because the dc runtime truncates inline style
+     attribute values at the first comma.
+     --u is one pixel of the 1440 design, so the wide layout keeps its
+     proportions: the flag sits at a fixed share of the width and the links
+     must never slide over it. */
+  .pf-foot{box-shadow:0 50vh 0 0 #d8f24b;
     --pf-ink:#0d1f00;
-    --pf-ink-soft:#4a5540;
-    --pf-rule:#cfc6b1;
+    --u:calc(min(100vw,2200px) / 1440);
     position:relative;z-index:2;
-    background:#f3ecde;
+    background:#d8f24b;
     color:var(--pf-ink);
     border-radius:26px 26px 0 0;
     overflow:hidden;
+    padding-bottom:calc(var(--u) * 362);
     font-family:'Inter',system-ui,'Helvetica Neue',Arial,sans-serif;
     -webkit-font-smoothing:antialiased;
   }
   .pf-foot ::selection{background:#0d1f00;color:#d8f24b;}
-  .pf-foot-inner{position:relative;
-    box-sizing:border-box;
-    max-width:1440px;margin:0 auto;
-    padding:clamp(36px,4.6vw,64px) clamp(14px,3.4vw,48px) clamp(18px,2.2vw,28px);
+  .pf-foot-inner{position:relative;z-index:1;
+    box-sizing:border-box;max-width:2200px;margin:0 auto;
+    padding:calc(var(--u) * 32) calc(var(--u) * 48) 0;
   }
   /* the page sets a{color:#f3ecde} and a:hover{color:#d8f24b} globally;
-     both would vanish on paper. */
+     both would vanish on lime. */
   .pf-foot a,.pf-foot a:visited,.pf-foot a:hover,.pf-foot a:focus{color:var(--pf-ink);text-decoration:none;}
   .pf-foot a:focus-visible{outline:2px solid #0d1f00;outline-offset:4px;border-radius:3px;}
-  .pf-foot-top{
-    display:flex;align-items:flex-start;justify-content:space-between;
-    gap:clamp(30px,4vw,72px);flex-wrap:wrap;
+  .pf-foot-top{display:flex;align-items:flex-start;justify-content:space-between;gap:calc(var(--u) * 40);}
+  .pf-foot-brand{display:flex;align-items:flex-end;gap:calc(var(--u) * 26);min-width:0;font-size:calc(var(--u) * 176);}
+  .pf-foot-climber{
+    flex:none;width:.43em;height:.8em;margin-bottom:.1em;background:#0d1f00;
+    -webkit-mask:url(mark.svg) center/contain no-repeat;mask:url(mark.svg) center/contain no-repeat;
   }
-  .pf-foot-lead{
-    display:flex;flex-direction:column;align-items:flex-start;
-    gap:clamp(16px,1.8vw,22px);flex:1 1 380px;min-width:0;
+  .pf-foot-lock{display:flex;flex-direction:column;align-items:flex-start;min-width:0;}
+  .pf-foot-word{
+    display:block;font-family:'Hedvig Letters Serif',Georgia,Cambria,'Times New Roman',serif;
+    font-weight:400;font-size:1em;line-height:.91;letter-spacing:-.04em;white-space:nowrap;
   }
-  .pf-foot-mark{
-    display:inline-flex;align-items:center;gap:.45em;
+  .pf-foot-tag{
+    margin:-.045em 0 0;display:flex;align-items:center;gap:.3em;
     font-family:'Hedvig Letters Serif',Georgia,Cambria,'Times New Roman',serif;
-    font-size:clamp(19px,1.5vw,22px);font-weight:400;letter-spacing:-0.01em;line-height:1;
+    font-weight:400;font-size:.193em;line-height:1.18;letter-spacing:-.01em;white-space:nowrap;
   }
-  .pf-foot-head{
-    margin:0;max-width:11em;
-    font-family:'Hedvig Letters Serif',Georgia,Cambria,'Times New Roman',serif;
-    font-weight:400;font-size:clamp(32px,4.2vw,58px);
-    line-height:1.06;letter-spacing:-0.02em;text-wrap:balance;
-  }
-  .pf-foot-keys{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(2px,0.6vw,8px);}
-  /* The dashboard's own keys: square shoulders, ink edge, a hard drop. */
-  .pf-fkey{
-    display:inline-flex;align-items:center;justify-content:center;
-    height:52px;padding:0 24px;border:1.5px solid #0d1f00;border-radius:15px;
-    font-family:'Inter Tight','Inter',system-ui,sans-serif;font-size:16px;font-weight:800;line-height:1;white-space:nowrap;
-    background:linear-gradient(180deg,#E9FA8A 0%,#D8F24B 46%,#C2DE2E 100%) border-box;
-    box-shadow:inset 0 2px 0 rgba(255,255,255,.75),inset 0 -3px 0 rgba(13,31,0,.16),0 4px 0 #0d1f00;
-    transition:transform .12s ease,box-shadow .12s ease,filter .2s ease;
-  }
-  .pf-fkey--paper{
-    background:linear-gradient(180deg,#FFFFFF 0%,#FAF6EC 50%,#EDE5D3 100%) border-box;
-    box-shadow:inset 0 2px 0 rgba(255,255,255,.9),inset 0 -3px 0 rgba(13,31,0,.1),0 4px 0 #0d1f00;
-  }
-  .pf-fkey:hover{filter:brightness(1.04);transform:translateY(-1px);}
-  .pf-fkey:active{transform:translateY(3px);box-shadow:inset 0 2px 0 rgba(255,255,255,.5),inset 0 -1px 0 rgba(13,31,0,.16),0 1px 0 #0d1f00;}
-  .pf-foot-nav{
-    display:flex;gap:clamp(34px,5vw,88px);flex:0 1 auto;padding-top:clamp(4px,1vw,10px);
-  }
+  .pf-foot-tag svg{width:.8em;height:.92em;flex:none;fill:currentColor;}
+  .pf-foot-nav{display:flex;gap:calc(var(--u) * 72);padding-top:calc(var(--u) * 14);flex:none;}
   .pf-foot-col{
     list-style:none;margin:0;padding:0;
-    display:flex;flex-direction:column;gap:clamp(10px,1vw,13px);min-width:max-content;
+    display:flex;flex-direction:column;gap:calc(var(--u) * 14);min-width:max-content;
   }
-  .pf-foot-cap{
-    font-family:'Inter Tight','Inter',system-ui,sans-serif;font-size:12px;font-weight:800;line-height:16px;
-    letter-spacing:.12em;text-transform:uppercase;color:var(--pf-ink-soft);margin-bottom:4px;
-  }
+  .pf-foot-acts{width:calc(var(--u) * 190);min-width:0;gap:calc(var(--u) * 18);}
+  .pf-foot-keys{display:flex;flex-direction:column;gap:calc(var(--u) * 12);padding-bottom:calc(var(--u) * 8);}
   .pf-foot-link{
-    position:relative;display:inline-flex;align-items:center;gap:9px;
-    font-size:15px;line-height:1.25;letter-spacing:-0.005em;width:max-content;
+    position:relative;display:inline-flex;align-items:center;gap:.7em;
+    font-size:calc(var(--u) * 20);line-height:1.2;width:max-content;
   }
   .pf-foot-link::after{
     content:"";position:absolute;left:0;right:0;bottom:-2px;height:1px;
     background:currentColor;transform:scaleX(0);transform-origin:left center;
     transition:transform .34s cubic-bezier(.22,1,.36,1);
   }
-  @media (pointer:coarse){
-    .pf-foot-link{padding-block:13px;}
-    .pf-foot-link::after{bottom:11px;}
-    .pf-foot-col{gap:0;}
-    .pf-foot-mark{display:inline-block;padding-block:13px;}
-  }
   .pf-foot-link:hover::after,.pf-foot-link:focus-visible::after{transform:scaleX(1);}
-  .pf-foot-link svg{width:15px;height:15px;flex:none;fill:currentColor;}
-  .pf-foot-ridge{margin-top:clamp(20px,3vw,44px);min-height:120px;}
-  .pf-foot-bar{
-    padding-top:clamp(14px,1.4vw,20px);
-    display:flex;align-items:center;justify-content:space-between;
-    gap:10px clamp(20px,3vw,40px);flex-wrap:wrap;
-    font-size:13.5px;line-height:1.4;letter-spacing:-0.005em;color:var(--pf-ink-soft);
+  .pf-foot-link svg{width:1em;height:1em;flex:none;fill:currentColor;}
+  /* The dashboard's own keys: square shoulders, ink edge, a hard drop. */
+  .pf-fkey{
+    display:flex;align-items:center;justify-content:center;box-sizing:border-box;
+    height:calc(var(--u) * 50);border:1.5px solid #0d1f00;border-radius:calc(var(--u) * 14);
+    font-family:'Inter Tight','Inter',system-ui,sans-serif;font-size:calc(var(--u) * 16);font-weight:800;line-height:1;white-space:nowrap;
+    background:#0d1f00;box-shadow:0 4px 0 rgba(13,31,0,.35);
+    transition:transform .12s ease,box-shadow .12s ease,filter .2s ease;
   }
-  .pf-foot-bar .pf-badge img{height:24px;}
-  @media (max-width:900px){
-    .pf-foot-top{flex-direction:column;align-items:stretch;}
-    /* flex-basis is the MAIN axis: once the row turns into a column, the lead's
-       `flex:1 1 380px` becomes a 380px minimum *height*. Reset it. */
-    .pf-foot-lead{flex:0 0 auto;}
-    .pf-foot-nav{
-      padding-top:0;
-      display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
-      gap:clamp(14px,3vw,26px) clamp(16px,5vw,48px);
-      max-width:520px;
-    }
-    .pf-foot-col{min-width:0;}
+  .pf-foot a.pf-fkey,.pf-foot a.pf-fkey:visited,.pf-foot a.pf-fkey:hover,.pf-foot a.pf-fkey:focus{color:#f3ecde;}
+  .pf-fkey--paper{background:#f3ecde;box-shadow:0 4px 0 #0d1f00;}
+  .pf-foot a.pf-fkey--paper,.pf-foot a.pf-fkey--paper:visited,.pf-foot a.pf-fkey--paper:hover,.pf-foot a.pf-fkey--paper:focus{color:#0d1f00;}
+  .pf-fkey:hover{transform:translateY(-1px);filter:brightness(1.06);}
+  .pf-fkey:active{transform:translateY(3px);box-shadow:0 1px 0 #0d1f00;}
+  .pf-foot-range{position:absolute;left:0;right:0;bottom:0;pointer-events:none;}
+  /* Below the wide layout the block stacks: brand, links, then the range. */
+  @media (max-width:1100px){
+    .pf-foot{padding-bottom:30vw;}
+    .pf-foot-inner{padding:clamp(26px,5vw,44px) clamp(18px,4.4vw,48px) 0;}
+    .pf-foot-top{flex-direction:column;gap:clamp(26px,5vw,44px);}
+    .pf-foot-brand{font-size:clamp(58px,16.4vw,150px);gap:.13em;}
+    .pf-foot-tag{font-size:max(.193em,17px);margin-top:9px;}
+    .pf-foot-nav{padding-top:0;gap:clamp(40px,12vw,96px);}
+    .pf-foot-col{gap:14px;}
+    .pf-foot-acts{width:clamp(150px,40vw,190px);gap:16px;}
+    .pf-foot-keys{gap:12px;padding-bottom:6px;}
+    .pf-foot-link{font-size:17px;}
+    .pf-fkey{height:50px;border-radius:14px;font-size:16px;}
   }
-  @media (max-width:479px){
-    .pf-foot-nav{grid-template-columns:repeat(2,minmax(0,1fr));}
-    .pf-foot-bar{justify-content:flex-start;}
+  @media (max-width:760px){
+    .pf-foot{padding-bottom:calc(56.7vw + 52px);}
+  }
+  @media (pointer:coarse){
+    .pf-foot-link{padding-block:9px;}
+    .pf-foot-link::after{bottom:7px;}
+    .pf-foot-col{gap:0;}
+    .pf-foot-acts{gap:0;}
+    .pf-foot-keys{padding-bottom:12px;}
   }
   @media (prefers-reduced-motion: reduce){
     .pf-foot-link::after,.pf-fkey{transition:none;}
@@ -803,48 +791,35 @@
 
   <section data-screen-label="Footer" class="pf-foot" role="contentinfo">
   <div class="pf-foot-inner" ref="{{ footerInnerRef }}" data-enter="1">
-
     <div class="pf-foot-top">
-      <div class="pf-foot-lead">
-        <a class="pf-foot-mark" href="#" data-pf-go="top"><span class="pf-hiker" aria-hidden="true"></span>Priceflag</a>
-        <h2 class="pf-foot-head">Every visitor sees the same price.</h2>
-        <div class="pf-foot-keys">
-          <a class="pf-fkey" href="https://dashboard.priceflag.org/signin" rel="noopener">Sign up</a>
-          <a class="pf-fkey pf-fkey--paper" href="#book-a-demo" data-pf-go="book">Book a demo</a>
+      <div class="pf-foot-brand">
+        <span class="pf-foot-climber" aria-hidden="true"></span>
+        <div class="pf-foot-lock">
+          <a class="pf-foot-word" href="#" data-pf-go="top">Priceflag</a>
+          <p class="pf-foot-tag"><span>A tool for</span><svg viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M388.3 104.1a4.66 4.66 0 0 0-4.4-4c-2 0-37.2-.8-37.2-.8s-21.6-20.8-29.6-28.8V503.2L442.8 472S388.7 106.5 388.3 104.1zM288.7 70.5a116.67 116.67 0 0 0-7.2-17.6C271 32.9 255.4 22 237 22a15 15 0 0 0-4 .4c-.4-.8-1.2-1.2-1.6-2C223.4 11.6 213 7.6 200.6 8c-24 .8-48 18-67.3 48.8-13.6 21.6-24 48.8-26.8 70.1-27.6 8.4-46.8 14.4-47.2 14.8-14 4.4-14.4 4.8-16 18C42.1 169.6 5 456.8 5 456.8L307.9 509V65.7a41.66 41.66 0 0 0-4.4.4S297.9 67.7 288.7 70.5zM233.4 87.7c-16 4.8-33.6 10.4-50.8 15.6 4.8-18.8 14.4-37.6 25.6-50 4.4-4.4 10.4-9.6 17.2-12.8C232.2 54.9 233.8 74.1 233.4 87.7zM200.6 24.4A27.48 27.48 0 0 1 215 28c-6.4 3.2-12.8 8.4-18.8 14.4-15.2 16.4-26.8 42-31.6 66.5-14.4 4.4-28.8 8.8-42 12.8C131.3 83.3 163.8 25.2 200.6 24.4zM154.2 244.6c1.6 25.6 69.3 31.2 73.3 91.7 2.8 47.6-25.2 80.1-65.7 82.5-48.8 3.2-75.7-25.6-75.7-25.6l10.4-44s26.8 20.4 48.4 18.8c14-.8 19.2-12.4 18.8-20.4-2-33.6-57.2-31.6-60.9-86.9-3.2-46.4 27.2-93.3 94.5-97.7 26-1.6 39.2 4.8 39.2 4.8L221.4 225.4s-17.2-8-37.6-6.4C154.2 221 153.8 239.8 154.2 244.6zM249.4 82.9c0-12.4-1.6-30-7.6-44.8 19.6 3.6 29.2 25.6 33.2 38.8C267.4 79.3 258.6 81.7 249.4 82.9z"></path></svg><span>Shopify &amp; more</span></p>
         </div>
       </div>
 
       <nav class="pf-foot-nav" aria-label="Footer">
         <ul class="pf-foot-col">
-          <li class="pf-foot-cap">Product</li>
-          <li><a class="pf-foot-link" href="#" data-pf-go="demo">The dashboard</a></li>
-          <li><a class="pf-foot-link" href="#" data-pf-go="how-it-works">How it works</a></li>
-          <li><a class="pf-foot-link" href="/#faq" data-pf-go="faq">FAQ</a></li>
-          <li><a class="pf-foot-link" href="https://signin.priceflag.org" rel="noopener">Sign in</a></li>
-        </ul>
-        <ul class="pf-foot-col">
-          <li class="pf-foot-cap">Company</li>
+          <li><a class="pf-foot-link" href="#" data-pf-go="top">Home</a></li>
           <li><a class="pf-foot-link" href="/about">About</a></li>
+          <li><a class="pf-foot-link" href="#" data-pf-go="how-it-works">How it works</a></li>
           <li><a class="pf-foot-link" href="/contact">Contact</a></li>
           <li><a class="pf-foot-link" href="/legal">Legal</a></li>
         </ul>
-        <ul class="pf-foot-col">
-          <li class="pf-foot-cap">Follow</li>
+        <ul class="pf-foot-col pf-foot-acts">
+          <li class="pf-foot-keys">
+            <a class="pf-fkey" href="#book-a-demo" data-pf-go="book">Book a demo</a>
+            <a class="pf-fkey pf-fkey--paper" href="https://dashboard.priceflag.org/signin" rel="noopener">Sign up</a>
+          </li>
           <li><a class="pf-foot-link" href="https://x.com/Priceflag/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg>Twitter / X</a></li>
           <li><a class="pf-foot-link" href="https://www.linkedin.com/company/priceflag/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path></svg>LinkedIn</a></li>
         </ul>
       </nav>
     </div>
-
-    <div class="pf-foot-ridge" ref="{{ ridgeRef }}" data-pf-section="ridge"></div>
-
-    <div class="pf-foot-bar">
-      <span>Built by Humans in San Francisco&#44; CA</span>
-      <a class="pf-badge" href="https://www.nvidia.com/en-us/startups/" target="_blank" rel="noopener noreferrer"><img src="uploads/nvidia-inception-dark.png" alt="Member of NVIDIA Inception Program" width="934" height="330" loading="lazy" decoding="async"></a>
-      <span>&copy; 2026 Priceflag</span>
-    </div>
-
   </div>
+  <div class="pf-foot-range" ref="{{ ridgeRef }}" data-pf-section="ridge"></div>
 </section>
 
 </div>

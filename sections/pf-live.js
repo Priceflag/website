@@ -93,30 +93,39 @@
   var CSS = [
   '.pfl{--paper:#F3ECDE;--raised:#FAF6EC;--sunk:#E9E0CD;--ink:#0D1F00;--soft:#4A5540;--rule:#CFC6B1;--lime:#D8F24B;',
   ' --serif:"Hedvig Letters Serif",Georgia,Cambria,"Times New Roman",serif;--sans:"Inter",system-ui,"Helvetica Neue",Arial,sans-serif;--tight:"Inter Tight","Inter",system-ui,sans-serif;',
-  ' --ease:cubic-bezier(.22,1,.36,1);position:relative;box-sizing:border-box;padding:clamp(56px,9vw,128px) clamp(14px,3.4vw,48px) clamp(40px,6vw,88px);font-family:var(--sans);color:#f3ecde;}',
+  ' --ease:cubic-bezier(.22,1,.36,1);position:relative;box-sizing:border-box;padding:0 clamp(14px,3.4vw,48px) clamp(40px,6vw,88px);font-family:var(--sans);color:#f3ecde;}',
   '.pfl *{box-sizing:border-box;}',
   '.pfl-in{max-width:1344px;margin:0 auto;}',
-  '.pfl-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px 64px;flex-wrap:wrap;margin-bottom:clamp(24px,3.4vw,44px);}',
-  '.pfl-h{margin:0;font-family:var(--serif);font-weight:400;font-size:clamp(32px,4.2vw,58px);line-height:1.08;letter-spacing:-.02em;max-width:13.5em;text-wrap:balance;}',
-  '.pfl-lede{margin:0;max-width:25em;font-size:clamp(15px,1.25vw,17px);line-height:1.55;color:rgba(243,236,222,.72);}',
   /* stage */
-  '.pfl-stage{position:relative;border-radius:clamp(18px,2.2vw,30px);overflow:hidden;padding:clamp(12px,1.6vw,22px) clamp(10px,5vw,72px) clamp(14px,5vw,72px);background:#0a1330;isolation:isolate;}',
+  '.pfl-stage{position:relative;border-radius:clamp(18px,2.2vw,30px);overflow:hidden;padding:clamp(16px,5.4vw,78px) clamp(10px,5.4vw,78px) clamp(12px,2vw,26px);background:#0a1330;isolation:isolate;}',
   '.pfl-paint{position:absolute;inset:-3%;z-index:-2;background:url(uploads/paint/cloud-sea.webp) center 42%/cover no-repeat;animation:pflDrift 46s ease-in-out infinite alternate;}',
   '.pfl-stage::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(3,8,24,.36),rgba(3,8,24,0) 26%,rgba(3,8,24,0) 70%,rgba(3,8,24,.34));pointer-events:none;}',
   '@keyframes pflDrift{from{transform:scale(1) translate3d(0,0,0);}to{transform:scale(1.07) translate3d(-1.2%,-1%,0);}}',
-  '.pfl-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:clamp(12px,1.6vw,22px);}',
-  '.pfl-tabs{display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(3,8,24,.46);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px rgba(243,236,222,.14);max-width:100%;overflow:hidden;}',
-  '.pfl-tab{position:relative;appearance:none;border:0;margin:0;cursor:pointer;border-radius:999px;padding:9px 16px;min-height:36px;font:600 13px/1 var(--sans);letter-spacing:-.005em;color:rgba(243,236,222,.78);background:transparent;white-space:nowrap;overflow:hidden;transition:color .3s ease,background-color .3s ease;}',
-  '.pfl-tab:hover{color:#f3ecde;}',
-  '.pfl-tab.on{color:#0d1f00;background:#f3ecde;}',
-  '.pfl-tab i{position:absolute;left:0;right:0;bottom:0;height:3px;background:#b9d62a;transform:scaleX(0);transform-origin:left center;}',
+  /* the playback strip under the window */
+  '.pfl-scrub{display:flex;align-items:center;gap:14px;margin-top:clamp(12px,2vw,26px);}',
+  '.pfl-pp{appearance:none;border:0;margin:0;padding:0;cursor:pointer;flex:none;width:36px;height:36px;border-radius:999px;display:flex;align-items:center;justify-content:center;background:rgba(3,8,24,.5);box-shadow:inset 0 0 0 1px rgba(243,236,222,.16);transition:background-color .25s ease;}',
+  '.pfl-pp:hover{background:rgba(3,8,24,.8);}',
+  '.pfl-segs{flex:1;display:flex;gap:5px;}',
+  '.pfl-tab{position:relative;appearance:none;border:0;margin:0;padding:0;cursor:pointer;background:none;height:36px;min-width:0;}',
+  '.pfl-tab::before,.pfl-tab i{content:"";position:absolute;left:0;right:0;top:50%;height:3px;margin-top:-1.500px;border-radius:3px;}',
+  '.pfl-tab::before{background:rgba(243,236,222,.26);transition:background-color .2s ease;}',
+  '.pfl-tab:hover::before{background:rgba(243,236,222,.45);}',
+  '.pfl-tab i{background:#d8f24b;transform:scaleX(0);transform-origin:left center;}',
+  '.pfl-tab.done i{transform:scaleX(1);}',
   '.pfl-tab.on.run i{animation:pflBar linear both;}',
+  '.pfl-tab.on.full i{transform:scaleX(1);}',
   '@keyframes pflBar{from{transform:scaleX(0);}to{transform:scaleX(1);}}',
-  '.pfl-tab:focus-visible,.pfl-cv button:focus-visible{outline:2px solid #d8f24b;outline-offset:2px;}',
-  '.pfl-chip{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;font:500 13px/1 var(--sans);color:rgba(243,236,222,.86);background:rgba(3,8,24,.46);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px rgba(243,236,222,.14);white-space:nowrap;}',
-  '.pfl-chip svg{flex:none;}',
+  '.pfl-pp:focus-visible,.pfl-tab:focus-visible,.pfl-cv button:focus-visible{outline:2px solid #d8f24b;outline-offset:2px;}',
+  '.pfl-now{flex:none;min-width:11em;text-align:right;font:500 13px/1 var(--sans);color:rgba(243,236,222,.78);font-variant-numeric:tabular-nums;white-space:nowrap;}',
+  '.pfl-now b{font-weight:600;color:#f3ecde;}',
   /* window + canvas */
-  '.pfl-win{position:relative;overflow:hidden;border-radius:clamp(10px,1.4vw,20px);background:var(--paper);box-shadow:0 0 0 1px rgba(13,31,0,.5),0 2px 0 rgba(255,255,255,.2) inset,0 40px 80px -30px rgba(0,0,0,.75),0 18px 36px -18px rgba(0,0,0,.55);}',
+  '.pfl-app{position:relative;border-radius:clamp(9px,1.1vw,14px);background:var(--paper);box-shadow:0 0 0 1px rgba(3,8,24,.7),0 1px 0 1px rgba(255,255,255,.18) inset,0 2px 4px rgba(0,0,0,.3),0 12px 24px -6px rgba(0,0,0,.45),0 44px 70px -18px rgba(0,0,0,.7),0 90px 140px -40px rgba(0,0,0,.85);}',
+  '.pfl-chrome{position:relative;display:flex;align-items:center;height:clamp(28px,3vw,40px);padding:0 clamp(10px,1.2vw,16px);border-radius:clamp(9px,1.1vw,14px) clamp(9px,1.1vw,14px) 0 0;background:linear-gradient(180deg,#ece4d2,#e2d9c4);border-bottom:1px solid var(--rule);}',
+  '.pfl-lights{display:flex;gap:clamp(5px,.6vw,8px);}',
+  '.pfl-lights i{width:clamp(8px,.9vw,12px);height:clamp(8px,.9vw,12px);border-radius:50%;background:#cfc6b1;box-shadow:inset 0 0 0 1px rgba(13,31,0,.18);}',
+  '.pfl-url{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:7px;height:66%;padding:0 clamp(10px,1.4vw,18px);border-radius:7px;background:rgba(250,246,236,.85);box-shadow:inset 0 0 0 1px rgba(13,31,0,.1);font:500 clamp(10px,.95vw,12.5px)/1 var(--sans);color:var(--soft);white-space:nowrap;}',
+  '.pfl-url em{font-style:normal;width:.62em;height:1.14em;background:var(--ink);-webkit-mask:url(mark.svg) center/contain no-repeat;mask:url(mark.svg) center/contain no-repeat;}',
+  '.pfl-win{position:relative;overflow:hidden;border-radius:0 0 clamp(9px,1.1vw,14px) clamp(9px,1.1vw,14px);background:var(--paper);}',
   '.pfl-cv{position:absolute;left:0;top:0;width:1440px;height:900px;transform-origin:0 0;background:var(--paper);color:var(--ink);font:12px/16px var(--sans);-webkit-font-smoothing:antialiased;overflow:hidden;-webkit-user-select:none;user-select:none;}',
   '.pfl-cv.cam{transition:transform .9s cubic-bezier(.6,0,.2,1);}',
   '.pfl-cv svg{flex:none;display:block;}',
@@ -222,8 +231,7 @@
   '.pfl-tl>div b{font-size:13px;font-weight:600;color:var(--ink);}',
   '.pfl-pc{background:var(--sunk);border-radius:999px;padding:5px 10px;font-size:12px;line-height:16px;}',
   /* phone */
-  '@media (max-width:720px){.pfl-chip{display:none;}.pfl-bar{justify-content:center;}.pfl-tab{padding:9px 11px;font-size:12.5px;}.pfl-tabs{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(3,8,24,.7);}}',
-  '@media (max-width:359px){.pfl-tab{padding:9px 8px;font-size:12px;}}',
+  '@media (max-width:720px){.pfl-now{min-width:0;}.pfl-now span{display:none;}.pfl-scrub{gap:10px;}}',
   '@media (prefers-reduced-motion: reduce){.pfl-paint{animation:none;}.pfl-cv *,.pfl-cv{transition:none!important;animation:none!important;}.pfl-tab i{display:none;}}'
   ].join('\n');
 
@@ -446,17 +454,15 @@
     style.textContent = CSS;
     document.head.appendChild(style);
 
-    var tabs = SCENES.map(function (s, i) { return '<button type="button" class="pfl-tab" role="tab" data-go="' + i + '">' + s + '<i></i></button>'; }).join('');
+    var tabs = SCENES.map(function (s, i) { return '<button type="button" class="pfl-tab" data-go="' + i + '" aria-label="Jump to ' + s + '" style="flex:' + DUR[i] + ' 1 0"><i></i></button>'; }).join('');
     root.innerHTML =
       '<section class="pfl" aria-label="The Priceflag dashboard, playing a sample store"><div class="pfl-in">' +
-        '<div class="pfl-head"><h2 class="pfl-h">See every price change while it happens.</h2>' +
-        '<p class="pfl-lede">This is the real dashboard, playing a sample store. One number for the extra profit, one flag for each change you approved, and one key for the next move.</p></div>' +
         '<div class="pfl-stage"><div class="pfl-paint" aria-hidden="true"></div>' +
-          '<div class="pfl-bar"><div class="pfl-tabs" role="tablist" aria-label="Dashboard screens">' + tabs + '</div>' +
-          '<div class="pfl-chip"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.500 1.500v9l8-4.500z" fill="#d8f24b"/></svg>Playing a sample store. Click anything.</div></div>' +
+          '<div class="pfl-app"><div class="pfl-chrome" aria-hidden="true"><div class="pfl-lights"><i></i><i></i><i></i></div><div class="pfl-url"><em></em>dashboard.priceflag.org</div></div>' +
           '<div class="pfl-win"><div class="pfl-cv">' + navHTML() + homeHTML() + tryHTML() + liveHTML() + histHTML() +
             '<div class="pfl-cur" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 34 34"><path d="M3 2.500l9.200 25.500 4.300-10.300 10.500-4z" fill="#0D1F00" stroke="#F3ECDE" stroke-width="2.2" stroke-linejoin="round"/></svg></div>' +
-          '</div></div>' +
+          '</div></div></div>' +
+          '<div class="pfl-scrub"><button type="button" class="pfl-pp" aria-label="Pause"></button><div class="pfl-segs">' + tabs + '</div><div class="pfl-now" aria-hidden="true"></div></div>' +
         '</div>' +
       '</div></section>';
 
@@ -468,6 +474,18 @@
     var panels = [].slice.call(sec.querySelectorAll('.pfl-sc'));
     var tabEls = [].slice.call(sec.querySelectorAll('.pfl-tab'));
     var navEls = [].slice.call(sec.querySelectorAll('.pfl-nv'));
+    var ppBtn = sec.querySelector('.pfl-pp'), nowEl = sec.querySelector('.pfl-now');
+    var TOTAL = DUR[0] + DUR[1] + DUR[2] + DUR[3];
+    var PP_PAUSE = '<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.500 1.500h2.500v9H2.500zM7 1.500h2.500v9H7z" fill="#d8f24b"/></svg>';
+    var PP_PLAY = '<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.500 1.500v9l8-4.500z" fill="#d8f24b"/></svg>';
+    var userPaused = false, sceneT0 = 0, running = false;
+    function clock() {
+      var before = 0; for (var k = 0; k < curScene; k++) before += DUR[k];
+      var t = before + (running ? Math.min(DUR[curScene], now() - sceneT0) : DUR[curScene]);
+      var sec = Math.floor(t / 1000);
+      nowEl.innerHTML = '<span><b>' + SCENES[curScene] + '</b> · </span>0:' + (sec < 10 ? '0' : '') + sec + ' / 0:' + Math.round(TOTAL / 1000);
+    }
+    function ppLabel() { var p = userPaused || reduce; ppBtn.innerHTML = p ? PP_PLAY : PP_PAUSE; ppBtn.setAttribute('aria-label', p ? 'Play' : 'Pause'); }
     var $ = function (sel, p) { return (p || sec).querySelector(sel); };
 
     var reduce = false, mq = null;
@@ -671,8 +689,8 @@
       curScene = i;
       for (var k = 0; k < 4; k++) {
         panels[k].classList.toggle('on', k === i);
-        tabEls[k].classList.toggle('on', k === i); tabEls[k].classList.remove('run');
-        tabEls[k].setAttribute('aria-selected', k === i ? 'true' : 'false');
+        tabEls[k].classList.toggle('on', k === i); tabEls[k].classList.remove('run'); tabEls[k].classList.remove('full');
+        tabEls[k].classList.toggle('done', k < i);
         navEls[k].classList.toggle('on', k === i);
       }
       pill.style.transform = 'translate3d(0,' + (i * 62) + 'px,0)';
@@ -693,8 +711,9 @@
     function show(i, auto) {
       gen++; clearTimers();
       cur.classList.remove('vis');
-      if (reduce) { mark(i); settle(i); FOCUS = [0, 0, CW, CH]; applyCam(false); return; }
+      if (reduce) { mark(i); settle(i); tabEls[i].classList.add('full'); running = false; clock(); FOCUS = [0, 0, CW, CH]; applyCam(false); return; }
       reset(i); mark(i);
+      running = !!auto; sceneT0 = now(); if (!auto) tabEls[i].classList.add('full'); clock();
       [].forEach.call(panels[i].querySelectorAll('[data-in]'), function (el) {
         at(+el.getAttribute('data-in') + 200, function () { el.classList.add('in'); });
       });
@@ -705,21 +724,22 @@
         at(DUR[i] + 1200, function () { show((i + 1) % 4, true); });   // safety net if a cursor beat is lost
       } else {
         at(4200, function () { settle(i); });
-        at(IDLE_MS + 4200, function () { if (visible) show((i + 1) % 4, true); });
+        at(IDLE_MS + 4200, function () { if (visible && !userPaused) show((i + 1) % 4, true); });
       }
     }
     /* a person took over: finish the scene where it stands and wait */
     function hold() {
       gen++; clearTimers();
       cur.classList.remove('vis');
-      tabEls[curScene].classList.remove('run');
+      tabEls[curScene].classList.remove('run'); tabEls[curScene].classList.add('full');
+      running = false; clock();
       settle(curScene);
       bumpIdle();
     }
     var idleT = 0;
     function bumpIdle() {
       clearTimeout(idleT);
-      if (reduce) return;
+      if (reduce || userPaused) return;
       idleT = setTimeout(function () { if (visible && !dragging && !dead) show((curScene + 1) % 4, true); }, IDLE_MS);
     }
 
@@ -730,14 +750,21 @@
       show(+b.getAttribute('data-go'), false);
     }
     sec.addEventListener('click', onClick);
+    function onPP() {
+      if (reduce) return;
+      userPaused = !userPaused; ppLabel();
+      if (userPaused) { hold(); clearTimeout(idleT); } else show(curScene, true);
+    }
+    ppBtn.addEventListener('click', onPP);
+    var clockT = setInterval(function () { if (running) clock(); }, 250);
 
     /* ---- run only while on screen -------------------------------------- */
     function setVisible(v) {
       if (v === visible) return;
       visible = v;
       if (reduce) return;
-      if (v) { started = true; clearTimeout(idleT); show(curScene, true); }
-      else { gen++; clearTimers(); clearTimeout(idleT); cur.classList.remove('vis'); tabEls[curScene].classList.remove('run'); }
+      if (v) { started = true; clearTimeout(idleT); if (!userPaused) show(curScene, true); }
+      else { gen++; clearTimers(); clearTimeout(idleT); running = false; cur.classList.remove('vis'); tabEls[curScene].classList.remove('run'); }
     }
     var io = null, ro = null;
     if ('IntersectionObserver' in window) {
@@ -759,9 +786,10 @@
     mark(0);
     for (var s = 0; s < 4; s++) settle(s);     // correct with no script timers at all
     price = 52;
+    ppLabel(); clock();
 
     return function cleanup() {
-      dead = true; gen++; clearTimers(); clearTimeout(idleT); clearTimeout(kick); clearTimeout(onUndo.t);
+      dead = true; gen++; clearTimers(); clearInterval(clockT); clearTimeout(idleT); clearTimeout(kick); clearTimeout(onUndo.t);
       if (io) io.disconnect(); if (ro) ro.disconnect();
       window.removeEventListener('resize', onResize);
       document.removeEventListener('visibilitychange', onVis);

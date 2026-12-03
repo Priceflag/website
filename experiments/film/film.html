@@ -1,0 +1,83 @@
+<!doctype html>
+<!-- The 40 second placeholder film, as a page. Every frame is a pure function
+     of time: window.renderFilm(seconds) draws that instant. experiments/film/
+     render.mjs steps through it frame by frame and encodes the result into
+     uploads/film/. Not part of the deployed site. -->
+<html><head><meta charset="utf-8">
+<style>
+  html,body{margin:0;background:#030818;overflow:hidden}
+  #f{position:relative;width:1280px;height:720px;overflow:hidden;background:#030818;font-family:"Inter",system-ui,sans-serif;color:#f3ecde;-webkit-font-smoothing:antialiased}
+  .shot{position:absolute;inset:0;opacity:0;overflow:hidden}
+  .bg{position:absolute;inset:-6%;background:center/cover no-repeat;will-change:transform}
+  .dim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,8,24,.15),rgba(3,8,24,.05) 45%,rgba(3,8,24,.7))}
+  .ttl{position:absolute;left:72px;right:72px;bottom:68px;font:400 60px/1.06 "Hedvig Letters Serif",Georgia,serif;letter-spacing:-.02em;text-shadow:0 4px 40px rgba(3,8,24,.85);max-width:15em}
+  .cap{position:absolute;left:72px;bottom:60px;font:400 40px/1.1 "Hedvig Letters Serif",Georgia,serif;letter-spacing:-.015em;text-shadow:0 4px 40px rgba(3,8,24,.9);max-width:11em}
+  .mid{position:absolute;inset:0;display:flex;align-items:center;justify-content:flex-end;padding-right:96px;color:#0D1F00}
+  .panel{background:#F3ECDE;border-radius:22px;box-shadow:0 0 0 1px rgba(13,31,0,.45),0 40px 80px -24px rgba(0,0,0,.8),0 14px 28px -12px rgba(0,0,0,.55)}
+  .tag{position:relative;width:392px;display:flex;flex-direction:column;gap:20px;padding:54px 28px 28px;background:#FAF6EC;border:1.5px solid #0D1F00;border-radius:28px 28px 20px 20px;box-shadow:0 2px 0 #0D1F00,0 40px 80px -24px rgba(0,0,0,.8);transform-origin:50% 0}
+  .tag::before{content:"";position:absolute;left:176px;top:18px;width:20px;height:20px;border-radius:99px;border:1.5px solid #0D1F00;background:#F3ECDE}
+  .key{display:flex;align-items:center;justify-content:center;gap:10px;height:54px;border:1.5px solid #0D1F00;border-radius:16px;font:800 16px/20px "Inter Tight",sans-serif;background:linear-gradient(180deg,#E9FA8A 0%,#D8F24B 46%,#C2DE2E 100%) border-box;box-shadow:inset 0 2px 0 rgba(255,255,255,.75),inset 0 -3px 0 rgba(13,31,0,.16),0 4px 0 #0D1F00}
+  .seg{height:44px;display:flex;align-items:center;overflow:hidden;white-space:nowrap;font:800 14px/18px "Inter Tight",sans-serif}
+  .capx{font:900 12px/16px "Inter Tight",sans-serif;letter-spacing:.08em;text-transform:uppercase}
+  .mark{background:#0D1F00;-webkit-mask:url(../../mark.svg) center/contain no-repeat;mask:url(../../mark.svg) center/contain no-repeat}
+</style></head><body><div id="f">
+  <div class="shot" id="s1"><div class="bg" style="background-image:url(../../uploads/paint/shop-night.webp)"></div><div class="dim"></div><div class="ttl" id="t1">Every price is a guess.</div></div>
+  <div class="shot" id="s2"><div class="bg" style="background-image:url(../../hero-new.png);background-position:right bottom"></div><div class="dim"></div><div class="ttl" id="t2">Most stores change it everywhere and hope.</div></div>
+  <div class="shot" id="s3"><div class="bg" style="background-image:url(../../uploads/paint/dawn-ridges.webp)"></div><div class="dim"></div><div class="cap" id="t3">See the likely profit first.</div>
+    <div class="mid"><div class="tag" id="tag"><div style="display:flex;flex-direction:column;gap:6px"><div style="font-size:15px;color:#4A5540">Linen throw blanket</div><div style="display:flex;align-items:baseline;gap:14px"><div style="font:44px/48px 'Hedvig Letters Serif';color:#4A5540;text-decoration:line-through;text-decoration-thickness:1.5px">$48</div><svg width="34" height="18" viewBox="0 0 34 18"><path d="M2 9.600c8.700-1.100 17.600-1.200 28.600-.3M24.300 2.800c2.500 2.200 4.700 4.200 7.100 6.400-2.600 2.200-4.600 4-7 6.300" fill="none" stroke="#0D1F00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><div id="roll" style="font:84px/76px 'Hedvig Letters Serif';letter-spacing:-.03em">$52</div></div></div>
+      <div style="display:flex;flex-direction:column;gap:8px"><div style="font-size:15px;line-height:22px">Likely to add <b>$230 to $420</b> a month</div><div style="position:relative;width:336px;height:62px"><div id="likely" style="position:absolute;left:152px;top:0;width:140px;text-align:center;font:700 13px/16px 'Inter Tight'">most likely $330</div><div style="position:absolute;left:0;top:26px;width:336px;height:14px;border-radius:4px;background:#E9E0CD"></div><div id="band" style="position:absolute;left:155px;top:24px;width:127px;height:18px;border-radius:4px;background:#D8F24B;border:1.5px solid #0D1F00;transform-origin:0 50%"></div><div id="mk" style="position:absolute;left:221px;top:19px;width:3px;height:28px;border-radius:2px;background:#0D1F00"></div>
+      <div style="position:absolute;left:0;top:46px;font:700 13px/16px 'Inter Tight';color:#4A5540">$0</div><div style="position:absolute;left:85px;top:46px;width:140px;text-align:center;font:700 13px/16px 'Inter Tight';color:#4A5540">$230</div><div style="position:absolute;left:212px;top:46px;width:140px;text-align:center;font:700 13px/16px 'Inter Tight';color:#4A5540">$420</div></div></div>
+      <div class="key">Try this price</div></div></div></div>
+  <div class="shot" id="s4"><div class="bg" style="background-image:url(../../uploads/paint/trail.webp)"></div><div class="dim"></div><div class="cap" id="t4">Then a few products at a time.</div>
+    <div class="mid"><div class="panel" style="width:560px;padding:28px;display:flex;flex-direction:column;gap:18px"><div style="display:flex;align-items:baseline;justify-content:space-between"><div id="cnt" style="font:64px/64px 'Hedvig Letters Serif';letter-spacing:-.03em">12 candles</div><div id="stp" style="font:800 12px/16px 'Inter Tight';letter-spacing:.08em;text-transform:uppercase;color:#4A5540">Step 1 of 3</div></div>
+      <div class="capx">Where the 40 candles are now</div><div style="display:flex;gap:4px;height:44px"><div class="seg" id="g1" style="flex:none;border-radius:8px 3px 3px 8px;background:#0D1F00;color:#F3ECDE"><span style="padding:0 14px">at $27</span></div><div class="seg" id="g2" style="flex:none;border-radius:3px;background:#D8F24B;box-shadow:inset 0 0 0 1.5px #0D1F00"></div><div class="seg" id="g3" style="flex:1;min-width:0;border-radius:3px 8px 8px 3px;background:#E9E0CD;box-shadow:inset 0 0 0 1.5px #CFC6B1;color:#4A5540"><span style="padding:0 14px">still at $24</span></div></div></div></div></div>
+  <div class="shot" id="s5"><div class="bg" style="background-image:url(../../uploads/paint/high-camp.webp)"></div><div class="dim"></div><div class="cap" id="t5">If it stops paying, it pauses and you decide.</div>
+    <div class="mid"><div class="panel" style="width:540px;padding:24px 28px 28px;display:flex;flex-direction:column;gap:12px"><div style="display:flex;align-items:baseline;justify-content:space-between"><div style="font:58px/60px 'Hedvig Letters Serif';letter-spacing:-.03em">On track.</div><div style="font-size:13px;color:#4A5540">what we expected</div></div>
+      <div style="position:relative;width:484px;height:132px"><svg width="484" height="132" viewBox="0 0 792 216" preserveAspectRatio="none" style="position:absolute"><polygon points="0,125 198,101 396,77 594,53 792,29 792,125 594,144 396,158 198,173 0,187" fill="#D8F24B" opacity=".6"/><polyline points="0,125 198,101 396,77 594,53 792,29" fill="none" stroke="#0D1F00" stroke-width="2" stroke-dasharray="7 6" vector-effect="non-scaling-stroke"/><polyline points="0,187 198,173 396,158 594,144 792,125" fill="none" stroke="#0D1F00" stroke-width="2" stroke-dasharray="8 5" vector-effect="non-scaling-stroke"/></svg>
+      <div id="ln" style="position:absolute;left:0;top:0;height:132px;overflow:hidden"><svg width="484" height="132" viewBox="0 0 792 216" preserveAspectRatio="none"><polyline points="0,158 110,150 240,134 380,122 459,110" fill="none" stroke="#0D1F00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg></div>
+      <svg id="dia" width="22" height="22" viewBox="-11 -11 22 22" style="position:absolute;left:269.500px;top:56px"><path d="M0 -9l9 9-9 9-9-9z" fill="#D8F24B" stroke="#0D1F00" stroke-width="2" stroke-linejoin="round"/></svg></div>
+      <div style="font:19px/24px 'Hedvig Letters Serif'">Below the band, the change pauses and waits for you.</div></div></div></div>
+  <div class="shot" id="s6"><div class="bg" style="background-image:url(../../uploads/paint/cloud-sea.webp)"></div><div class="dim" style="background:rgba(3,8,24,.2)"></div>
+    <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#0D1F00"><div class="panel" style="position:relative;width:860px;height:520px;padding:36px 44px"><div class="capx">Extra profit since Nov 1</div><div id="big" style="font:150px/150px 'Hedvig Letters Serif';letter-spacing:-.035em">+$4,280</div>
+      <div style="position:absolute;left:44px;top:214px;width:772px;height:270px"><svg width="772" height="270" viewBox="0 0 740 270" preserveAspectRatio="none" style="position:absolute"><path d="M0 206.500H740M0 144.500H740M0 82.500H740" stroke="#CFC6B1" stroke-dasharray="2 4" fill="none" vector-effect="non-scaling-stroke"/><path d="M0 268.500H740" stroke="#0D1F00" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>
+        <div id="rw" style="position:absolute;left:0;top:0;height:270px;overflow:hidden"><svg width="772" height="270" viewBox="0 0 740 270" preserveAspectRatio="none"><defs><pattern id="h" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><path d="M0 0H8" stroke="#0D1F00" opacity=".3"/></pattern></defs><path id="rf" fill="#E9E0CD"/><path id="rh" fill="url(#h)"/><path id="rl" fill="none" stroke="#0D1F00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg></div>
+        <svg id="wd" width="772" height="270" viewBox="0 0 740 270" preserveAspectRatio="none" style="position:absolute;left:0;top:0"><path d="M540 135L740 70L740 110Z" fill="#D8F24B" opacity=".7"/><path d="M540 135L740 70M540 135L740 110" fill="none" stroke="#0D1F00" stroke-width="1.3" stroke-dasharray="5 5" vector-effect="non-scaling-stroke"/></svg>
+        <div id="cl" class="mark" style="position:absolute;left:0;top:0;width:48px;height:89px"></div></div></div></div></div>
+  <div class="shot" id="s7"><div class="bg" style="background-image:url(../../uploads/paint/summit-sunrise.webp)"></div><div class="dim"></div><div class="ttl" id="t7" style="left:auto;right:72px;text-align:right;max-width:9em">Every visitor sees the same price.</div></div>
+  <div class="shot" id="s8" style="background:#030818"><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:22px"><div class="mark" style="width:44px;height:82px;background:#D8F24B"></div><div style="font:400 84px/1 'Hedvig Letters Serif';letter-spacing:-.02em">Priceflag</div></div></div>
+</div>
+<script>
+var RIDGE=[[0,268],[55,263],[82,257],[109,254],[145,246],[180,236],[218,226],[256,216],[292,198],[327,190],[363,187],[398,174],[436,168],[475,158],[507,147],[540,135]];
+var L='M'+RIDGE.map(function(p){return p[0]+' '+p[1]}).join('L');
+rl.setAttribute('d',L);rf.setAttribute('d',L+'V268H0Z');rh.setAttribute('d',L+'V268H0Z');
+function ry(x){for(var i=1;i<RIDGE.length;i++)if(x<=RIDGE[i][0]){var t=(x-RIDGE[i-1][0])/(RIDGE[i][0]-RIDGE[i-1][0]);return RIDGE[i-1][1]+(RIDGE[i][1]-RIDGE[i-1][1])*t}return 135}
+var c=function(x){return x<0?0:x>1?1:x},eo=function(t){return 1-Math.pow(1-t,3)},eio=function(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2};
+var seg=function(t,a,b){return c((t-a)/(b-a))};
+var CUTS=[0,5,10,16,22,28,34,38,40],X=0.6;
+var $=function(i){return document.getElementById(i)};
+function fadeText(el,t,a,b){var o=Math.min(seg(t,a+.5,a+1.3),1-seg(t,b-.9,b-.3));el.style.opacity=o;el.style.transform='translate3d(0,'+((1-eo(seg(t,a+.5,a+1.6)))*14).toFixed(2)+'px,0)'}
+window.renderFilm=function(t){
+  t=((t%40)+40)%40;
+  for(var i=0;i<8;i++){var a=CUTS[i],b=CUTS[i+1],el=$('s'+(i+1));
+    var o=Math.min(i===0?seg(t,0,.8):seg(t,a-X/2,a+X/2),i===7?1-seg(t,39.2,40):1-seg(t,b-X/2,b+X/2));
+    el.style.opacity=o;el.style.zIndex=i;
+    var bg=el.querySelector('.bg');if(bg){var p=seg(t,a-1,b+1),z=i===6?1.12-.1*p:1.02+.09*p,dx=(i%2?1:-1)*p*1.6,dy=i===1?(2.500-5*p):-p*1.2;bg.style.transform='scale('+z.toFixed(4)+') translate3d('+dx.toFixed(3)+'%,'+dy.toFixed(3)+'%,0)'}}
+  fadeText($('t1'),t,0,5);fadeText($('t2'),t,5,10);fadeText($('t3'),t,10,16);fadeText($('t4'),t,16,22);fadeText($('t5'),t,22,28);fadeText($('t7'),t,34,38);
+  // 3: the tag
+  var d=seg(t,10.3,11.2),bo=1+Math.sin(d*Math.PI)*.0;$('tag').style.opacity=seg(t,10.3,10.6);
+  var sw=(1-eo(d));$('tag').style.transform='translate3d(0,'+(-40*sw).toFixed(2)+'px,0) rotate('+(-4*sw*Math.cos(d*6)).toFixed(3)+'deg)';
+  $('roll').textContent='$'+Math.round(48+4*eio(seg(t,11.6,12.8)));
+  $('band').style.transform='scaleX('+eo(seg(t,12.9,13.8)).toFixed(4)+')';$('likely').style.opacity=$('mk').style.opacity=seg(t,13.7,14.1);
+  // 4: the rollout
+  var w1=158*eo(seg(t,16.6,17.4))+78*eo(seg(t,18.4,19.2)),full=eo(seg(t,20.2,21.1)),w2=(78*eo(seg(t,18.4,19.2)))*(1-full);
+  var W=504;$('g1').style.width=(236*0+ (158*eo(seg(t,16.6,17.4)))+ (W-158)*full).toFixed(1)+'px';
+  if(full>.97)$('g1').style.width='100%';$('g2').style.width=w2.toFixed(1)+'px';$('g2').style.display=w2<2?'none':'flex';$('g3').style.display=full>.97?'none':'flex';$('g3').style.opacity=1-full;
+  var st=t<18.4?1:t<20.2?2:3;$('cnt').textContent=['12 candles','18 candles','All 40 candles'][st-1];$('stp').textContent='Step '+st+' of 3';
+  // 5: the watch
+  $('ln').style.width=(484*.585*eio(seg(t,23,25))).toFixed(1)+'px';var dp=seg(t,25,25.4);$('dia').style.opacity=dp;$('dia').style.transform='scale('+(.3+.7*eo(dp)).toFixed(3)+')';
+  // 6: the dashboard
+  $('big').textContent='+$'+(Math.round(4280*eo(seg(t,28.4,30.4))/10)*10).toLocaleString('en-US');
+  var fr=540*seg(t,28.6,31),k=772/740;$('rw').style.width=(fr*k+2).toFixed(1)+'px';$('cl').style.transform='translate3d('+(fr*k-18).toFixed(1)+'px,'+(ry(fr)-87).toFixed(1)+'px,0)';$('wd').style.opacity=seg(t,31,31.8);
+};
+renderFilm(0);
+</script></body></html>

@@ -10,7 +10,7 @@ Key facts:
 - If orders fall below the forecast range, the rollout pauses and Priceflag recommends a next move. Nothing is reverted automatically.
 - Every price change is journaled next to the price it replaced, and can be undone in one action.
 - Setup takes about five minutes and needs no code. Subscription pricing is not supported yet.
-- The price review is free. Pricing for the app is not set yet.
+- Priceflag Pro costs $20 a month. The price review is free.
 
 ## Pages
 

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Priceflag</title>
+<title>Priceflag: forecast and stage Shopify price changes</title>
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="description" content="Priceflag forecasts what a Shopify price change will do to orders and profit, rolls it out a few products at a time, and pauses if it stops paying.">
 <link rel="canonical" href="https://priceflag.org/">
@@ -42,7 +42,10 @@
       "@type": "Organization",
       "@id": "https://priceflag.org/#org",
       "name": "Priceflag",
-      "alternateName": ["Price Flag", "Priceflag.org"],
+      "alternateName": [
+        "Price Flag",
+        "Priceflag.org"
+      ],
       "url": "https://priceflag.org/",
       "logo": "https://priceflag.org/favicon.png",
       "description": "Priceflag forecasts a price change, rolls it out gradually, and pauses the rollout if orders fall below the forecast range, so you decide what happens next.",
@@ -50,18 +53,36 @@
       "legalName": "Priceflag Syndicate, Inc.",
       "foundingLocation": "San Francisco, California",
       "founder": [
-        {"@type": "Person", "name": "Nithin", "jobTitle": "Co-founder"},
-        {"@type": "Person", "name": "Kabir", "jobTitle": "Co-founder"}
+        {
+          "@type": "Person",
+          "name": "Nithin",
+          "jobTitle": "Co-founder"
+        },
+        {
+          "@type": "Person",
+          "name": "Kabir",
+          "jobTitle": "Co-founder"
+        }
       ],
-      "sameAs": ["https://x.com/Priceflag", "https://www.linkedin.com/company/priceflag/"],
-      "contactPoint": {"@type": "ContactPoint", "contactType": "customer support", "email": "hello@priceflag.org", "availableLanguage": "en"}
+      "sameAs": [
+        "https://x.com/Priceflag",
+        "https://www.linkedin.com/company/priceflag/"
+      ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer support",
+        "email": "hello@priceflag.org",
+        "availableLanguage": "en"
+      }
     },
     {
       "@type": "WebSite",
       "@id": "https://priceflag.org/#website",
       "url": "https://priceflag.org/",
       "name": "Priceflag",
-      "publisher": {"@id": "https://priceflag.org/#org"},
+      "publisher": {
+        "@id": "https://priceflag.org/#org"
+      },
       "inLanguage": "en"
     },
     {
@@ -71,7 +92,9 @@
       "applicationCategory": "BusinessApplication",
       "applicationSubCategory": "Pricing optimization for Shopify",
       "operatingSystem": "Web",
-      "publisher": {"@id": "https://priceflag.org/#org"},
+      "publisher": {
+        "@id": "https://priceflag.org/#org"
+      },
       "description": "Simulate and roll out price changes on Shopify. Priceflag forecasts a price change, rolls it out gradually, and pauses the rollout if orders fall below the forecast range, so you decide what happens next."
     },
     {
@@ -80,53 +103,99 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "How does the forecast work, and how much data do I need?",
-          "acceptedAnswer": {"@type": "Answer", "text": "Before anything goes live, Priceflag fits your own order history, up to the last 180 days, and shows a range for the change in units and profit, never a single number. It also gives you a break-even in plain words, for example: you can sell up to 14% fewer units and still make the same profit, and the forecast expects about 9%. Higher-volume products give tighter ranges. If a product has too few orders for a trustworthy forecast, we say so and take smaller steps instead of inventing confidence."}
+          "name": "What is Priceflag?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Priceflag is a pricing tool for Shopify stores. It forecasts what a price change will do to orders and profit before the change goes live, rolls the new price out a few products at a time, and pauses the rollout if orders fall below the forecast. You approve each step, and every change can be undone."
+          }
         },
         {
           "@type": "Question",
-          "name": "How is the rollout staged, and will shoppers see different prices?",
-          "acceptedAnswer": {"@type": "Answer", "text": "No. Rollouts add products, not visitors. A pass might go live on two products, then three, then all six, with each step held for a few days before the next begins. At every moment every shopper sees the same price for the same product, so there is no price discrimination and no split testing on your customers. Prices are written to your Shopify catalog like a manual edit in the admin, so your storefront and structured data stay in sync."}
+          "name": "How do I test a price change on Shopify without A/B testing?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Change the price on a few products first, not for a share of your visitors. Priceflag forecasts the change, applies it to a small group of products, holds for a few days, then adds more only if orders stay inside the forecast range. A pass might go live on two products, then three, then all six. Prices are written to your Shopify catalog like a manual edit in the admin, so your storefront and structured data stay in sync."
+          }
         },
         {
           "@type": "Question",
-          "name": "How is this different from an A/B testing app?",
-          "acceptedAnswer": {"@type": "Answer", "text": "A/B apps split your traffic, wait, and hand you a chart to interpret. Priceflag forecasts first, rolls out gradually to a slice of your catalog, then compares real daily orders against the range it expected. It keeps checking after the rollout, and every change is journaled so it can be undone. The goal is not an experiment result. It is a price that is still working next quarter."}
+          "name": "Will shoppers see different prices for the same product?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. With Priceflag every shopper sees the same price for the same product at every moment. Rollouts add products, not visitors, so there is no split testing on your customers and no price discrimination."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is Priceflag different from a Shopify A/B price testing app?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A/B price testing apps split your traffic and show different shoppers different prices. Priceflag never splits traffic. It forecasts first, rolls the price out gradually across a slice of your catalog, then compares real daily orders against the range it expected. It keeps checking after the rollout, and every change is journaled so it can be undone. The goal is not an experiment result. It is a price that is still working next quarter."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does Priceflag forecast what a price increase will do to sales?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Priceflag fits your own Shopify order history, up to the last 180 days, and shows a range for the change in units and profit, never a single number. It also gives you a break-even in plain words, for example: you can sell up to 14% fewer units and still make the same profit, and the forecast expects about 9%. Higher-volume products give tighter ranges. If a product has too few orders for a trustworthy forecast, we say so and take smaller steps instead of inventing confidence."
+          }
         },
         {
           "@type": "Question",
           "name": "What happens if a price change hurts sales?",
-          "acceptedAnswer": {"@type": "Answer", "text": "Priceflag checks daily orders on the products in a rollout against the forecast range. If orders fall below the range, the rollout pauses, so no more products get the new price. Priceflag notifies you and gives a recommendation, for example hold, continue, or put the old price back. You decide. Nothing is reverted automatically. Every change sits in your price journal next to the price it replaced, so putting the old prices back is one action, designed to restore the previous price and check it in Shopify. You also get an audit trail of what changed, what triggered it and when."}
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The rollout pauses and you decide what happens next. Priceflag checks daily orders on the products in a rollout against the forecast range. If orders fall below the range, no more products get the new price. Priceflag notifies you and gives a recommendation, for example hold, continue, or put the old price back. Nothing is reverted automatically. Every change sits in your price journal next to the price it replaced, so putting the old prices back is one action, designed to restore the previous price and check it in Shopify. You also get an audit trail of what changed, what triggered it and when."
+          }
         },
         {
           "@type": "Question",
-          "name": "Does it change prices without asking me?",
-          "acceptedAnswer": {"@type": "Answer", "text": "Not by default. Priceflag only touches the products you pick, and it proposes each change for you to approve before anything is applied. Autonomy per collection is opt-in: you can let Priceflag apply changes in a collection without asking each time, within limits you set. It is off by default, and you can turn it off at any time."}
+          "name": "Does Priceflag change prices automatically?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not by default. Priceflag only touches the products you pick, and it proposes each change for you to approve before anything is applied. Autonomy per collection is opt-in: you can let Priceflag apply changes in a collection without asking each time, within limits you set. It is off by default, and you can turn it off at any time."
+          }
         },
         {
           "@type": "Question",
-          "name": "How much does it cost?",
-          "acceptedAnswer": {"@type": "Answer", "text": "The price review is free right now. Pricing for the Priceflag app is not set yet. If you join a pilot before the app is live, any fee is agreed with you up front, before anything starts."}
+          "name": "How much does Priceflag cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The price review is free right now. Pricing for the Priceflag app is not set yet. If you join a pilot before the app is live, any fee is agreed with you up front, before anything starts."
+          }
         },
         {
           "@type": "Question",
-          "name": "What data do you read?",
-          "acceptedAnswer": {"@type": "Answer", "text": "Your products, prices and orders, read through Shopify’s API, because that is what a forecast needs. The pricing model may also use shopper IP addresses, encrypted and access-restricted, only to understand demand such as approximate region. They are never used to show different shoppers different prices, and never sold. We don’t sell your data or share it for advertising, and we don’t keep copies of your order history beyond what a forecast needs. What we must keep to run the service is deleted within 30 days of uninstall. The details are in our privacy policy."}
+          "name": "What Shopify data does Priceflag read?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Priceflag reads your products, prices and orders through Shopify’s API, because that is what a forecast needs. The pricing model may also use shopper IP addresses, encrypted and access-restricted, only to understand demand such as approximate region. They are never used to show different shoppers different prices, and never sold. We don’t sell your data or share it for advertising, and we don’t keep copies of your order history beyond what a forecast needs. What we must keep to run the service is deleted within 30 days of uninstall. The details are in our privacy policy."
+          }
         },
         {
           "@type": "Question",
-          "name": "How long does setup take?",
-          "acceptedAnswer": {"@type": "Answer", "text": "About five minutes. Sign up connects your Shopify store, with no code to write."}
+          "name": "How long does Priceflag take to set up?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "About five minutes. Signing up connects your Shopify store, with no code to write."
+          }
         },
         {
           "@type": "Question",
-          "name": "Do you work with subscriptions?",
-          "acceptedAnswer": {"@type": "Answer", "text": "Not yet. Today Priceflag forecasts prices for one-time product purchases. Subscription pricing isn’t supported yet."}
+          "name": "Does Priceflag work with subscription products?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not yet. Today Priceflag forecasts prices for one-time product purchases. Subscription pricing isn’t supported yet."
+          }
         },
         {
           "@type": "Question",
-          "name": "What happens to my prices if I uninstall?",
-          "acceptedAnswer": {"@type": "Answer", "text": "Uninstalling removes our write access, so whatever price is live at that moment stays live. We do not roll anything back on the way out, because a silent rewrite of your catalog would be one more price change you never asked for. If you want the originals back, run Undo from your price journal before you uninstall, or ask us for your price history export and restore them yourself."}
+          "name": "What happens to my prices if I uninstall Priceflag?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Whatever price is live when you uninstall stays live. Uninstalling removes our write access, and we do not roll anything back on the way out, because a silent rewrite of your catalog would be one more price change you never asked for. If you want the originals back, run Undo from your price journal before you uninstall, or ask us for your price history export and restore them yourself."
+          }
         }
       ]
     }
@@ -746,7 +815,7 @@
     <div style="display:flex;align-items:center;gap:22px;justify-self:end;">
       <a class="pf-nav-item" data-pf-i="5" href="/legal" style="font-size:13px;">Legal</a>
       <a class="pf-nav-item" data-pf-i="6" href="/contact" style="font-size:13px;">Contact</a>
-      <a class="pf-nav-item pf-btn pf-btn--light pf-btn--sm" data-pf-i="4" href="https://signin.priceflag.org" rel="noopener">Sign In</a>
+      <a class="pf-nav-item pf-btn pf-btn--light pf-btn--sm" data-pf-i="4" href="https://signin.priceflag.org" rel="noopener">Log in</a>
     </div>
   </nav>
 
@@ -789,7 +858,25 @@
     <div ref="{{ liveRef }}"  data-pf-section="live"></div>
     <div ref="{{ filmRef }}"  data-pf-section="film"></div>
     <div ref="{{ stepsRef }}" data-pf-section="steps"></div>
-    <div ref="{{ faqRef }}"   data-pf-section="faq"></div>
+    <div ref="{{ faqRef }}"   data-pf-section="faq">
+      <!-- The FAQ copy. sections/pf-faq.js builds the interactive list from this
+           markup; scripts/sync-faq-jsonld.mjs writes the JSON-LD from it. -->
+      <section class="pff-src">
+        <h2>Shopify pricing questions, answered</h2>
+        <div class="pff-src-qa"><h3>What is Priceflag?</h3><p>Priceflag is a pricing tool for Shopify stores. It forecasts what a price change will do to orders and profit before the change goes live, rolls the new price out a few products at a time, and pauses the rollout if orders fall below the forecast. You approve each step, and every change can be undone.</p></div>
+        <div class="pff-src-qa"><h3>How do I test a price change on Shopify without A/B testing?</h3><p>Change the price on a few products first, not for a share of your visitors. Priceflag forecasts the change, applies it to a small group of products, holds for a few days, then adds more only if orders stay inside the forecast range. A pass might go live on two products, then three, then all six. Prices are written to your Shopify catalog like a manual edit in the admin, so your storefront and structured data stay in sync.</p></div>
+        <div class="pff-src-qa"><h3>Will shoppers see different prices for the same product?</h3><p>No. With Priceflag every shopper sees the same price for the same product at every moment. Rollouts add products, not visitors, so there is no split testing on your customers and no price discrimination.</p></div>
+        <div class="pff-src-qa"><h3>How is Priceflag different from a Shopify A/B price testing app?</h3><p>A/B price testing apps split your traffic and show different shoppers different prices. Priceflag never splits traffic. It forecasts first, rolls the price out gradually across a slice of your catalog, then compares real daily orders against the range it expected. It keeps checking after the rollout, and every change is journaled so it can be undone. The goal is not an experiment result. It is a price that is still working next quarter.</p></div>
+        <div class="pff-src-qa"><h3>How does Priceflag forecast what a price increase will do to sales?</h3><p>Priceflag fits your own Shopify order history, up to the last 180 days, and shows a range for the change in units and profit, never a single number. It also gives you a break-even in plain words, for example: you can sell up to 14% fewer units and still make the same profit, and the forecast expects about 9%. Higher-volume products give tighter ranges. If a product has too few orders for a trustworthy forecast, we say so and take smaller steps instead of inventing confidence.</p></div>
+        <div class="pff-src-qa"><h3>What happens if a price change hurts sales?</h3><p>The rollout pauses and you decide what happens next. Priceflag checks daily orders on the products in a rollout against the forecast range. If orders fall below the range, no more products get the new price. Priceflag notifies you and gives a recommendation, for example hold, continue, or put the old price back. Nothing is reverted automatically. Every change sits in your price journal next to the price it replaced, so putting the old prices back is one action, designed to restore the previous price and check it in Shopify. You also get an audit trail of what changed, what triggered it and when.</p></div>
+        <div class="pff-src-qa"><h3>Does Priceflag change prices automatically?</h3><p>Not by default. Priceflag only touches the products you pick, and it proposes each change for you to approve before anything is applied. Autonomy per collection is opt-in: you can let Priceflag apply changes in a collection without asking each time, within limits you set. It is off by default, and you can turn it off at any time.</p></div>
+        <div class="pff-src-qa"><h3>How much does Priceflag cost?</h3><p>The price review is free right now. Pricing for the Priceflag app is not set yet. If you join a pilot before the app is live, any fee is agreed with you up front, before anything starts.</p></div>
+        <div class="pff-src-qa"><h3>What Shopify data does Priceflag read?</h3><p>Priceflag reads your products, prices and orders through Shopify’s API, because that is what a forecast needs. The pricing model may also use shopper IP addresses, encrypted and access-restricted, only to understand demand such as approximate region. They are never used to show different shoppers different prices, and never sold. We don’t sell your data or share it for advertising, and we don’t keep copies of your order history beyond what a forecast needs. What we must keep to run the service is deleted within 30 days of uninstall. The details are in our <a href="/privacy">privacy policy</a>.</p></div>
+        <div class="pff-src-qa"><h3>How long does Priceflag take to set up?</h3><p>About five minutes. Signing up connects your Shopify store, with no code to write.</p></div>
+        <div class="pff-src-qa"><h3>Does Priceflag work with subscription products?</h3><p>Not yet. Today Priceflag forecasts prices for one-time product purchases. Subscription pricing isn’t supported yet.</p></div>
+        <div class="pff-src-qa"><h3>What happens to my prices if I uninstall Priceflag?</h3><p>Whatever price is live when you uninstall stays live. Uninstalling removes our write access, and we do not roll anything back on the way out, because a silent rewrite of your catalog would be one more price change you never asked for. If you want the originals back, run Undo from your price journal before you uninstall, or ask us for your price history export and restore them yourself.</p></div>
+      </section>
+    </div>
     <div ref="{{ bookRef }}"  data-pf-section="book"></div>
   </section>
 

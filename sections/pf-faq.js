@@ -73,63 +73,30 @@ window.initPfFaq = (function () {
 
   /* ---- content ------------------------------------------------------ */
 
-  /* An answer is either a plain string or an array of parts, where a part is
-     a string or { text, href } for an inline link. The FAQPage JSON-LD in
-     index.html carries the same questions with the parts joined as plain
-     text; keep the two in sync when editing either. */
-  var FAQ = [
-    {
-      q: 'How does the forecast work, and how much data do I need?',
-      a: 'Before anything goes live, Priceflag fits your own order history, up to the last 180 days, and shows a range for the change in units and profit, never a single number. It also gives you a break-even in plain words, for example: you can sell up to 14% fewer units and still make the same profit, and the forecast expects about 9%. Higher-volume products give tighter ranges. If a product has too few orders for a trustworthy forecast, we say so and take smaller steps instead of inventing confidence.'
-    },
-    {
-      q: 'How is the rollout staged, and will shoppers see different prices?',
-      a: 'No. Rollouts add products, not visitors. A pass might go live on two products, then three, then all six, with each step held for a few days before the next begins. At every moment every shopper sees the same price for the same product, so there is no price discrimination and no split testing on your customers. Prices are written to your Shopify catalog like a manual edit in the admin, so your storefront and structured data stay in sync.'
-    },
-    {
-      q: 'How is this different from an A/B testing app?',
-      a: 'A/B apps split your traffic, wait, and hand you a chart to interpret. Priceflag forecasts first, rolls out gradually to a slice of your catalog, then compares real daily orders against the range it expected. It keeps checking after the rollout, and every change is journaled so it can be undone. The goal is not an experiment result. It is a price that is still working next quarter.'
-    },
-    {
-      q: 'What happens if a price change hurts sales?',
-      a: 'Priceflag checks daily orders on the products in a rollout against the forecast range. If orders fall below the range, the rollout pauses, so no more products get the new price. Priceflag notifies you and gives a recommendation, for example hold, continue, or put the old price back. You decide. Nothing is reverted automatically. Every change sits in your price journal next to the price it replaced, so putting the old prices back is one action, designed to restore the previous price and check it in Shopify. You also get an audit trail of what changed, what triggered it and when.'
-    },
-    {
-      q: 'Does it change prices without asking me?',
-      a: 'Not by default. Priceflag only touches the products you pick, and it proposes each change for you to approve before anything is applied. Autonomy per collection is opt-in: you can let Priceflag apply changes in a collection without asking each time, within limits you set. It is off by default, and you can turn it off at any time.'
-    },
-    {
-      q: 'How much does it cost?',
-      a: 'The price review is free right now. Pricing for the Priceflag app is not set yet. If you join a pilot before the app is live, any fee is agreed with you up front, before anything starts.'
-    },
-    {
-      q: 'What data do you read?',
-      a: [
-        'Your products, prices and orders, read through Shopify’s API, because that is what a forecast needs. The pricing model may also use shopper IP addresses, encrypted and access-restricted, only to understand demand such as approximate region. They are never used to show different shoppers different prices, and never sold. We don’t sell your data or share it for advertising, and we don’t keep copies of your order history beyond what a forecast needs. What we must keep to run the service is deleted within 30 days of uninstall. The details are in our ',
-        { text: 'privacy policy', href: '/privacy' },
-        '.'
-      ]
-    },
-    {
-      q: 'How long does setup take?',
-      a: 'About five minutes. Sign up connects your Shopify store, with no code to write.'
-    },
-    /* CONFIRM: subscriptions answer (founder to check before launch) */
-    {
-      q: 'Do you work with subscriptions?',
-      a: 'Not yet. Today Priceflag forecasts prices for one-time product purchases. Subscription pricing isn’t supported yet.'
-    },
-    {
-      q: 'What happens to my prices if I uninstall?',
-      a: 'Uninstalling removes our write access, so whatever price is live at that moment stays live. We do not roll anything back on the way out, because a silent rewrite of your catalog would be one more price change you never asked for. If you want the originals back, run Undo from your price journal before you uninstall, or ask us for your price history export and restore them yourself.'
-    }
-  ];
+  /* The questions and answers live in index.html, as plain headings and
+     paragraphs inside this section's host (.pff-src). That copy is what a
+     crawler that does not run scripts reads, so it is the single source:
+     this module reads it, hides it, and builds the interactive list from
+     it. scripts/sync-faq-jsonld.mjs writes the FAQPage JSON-LD from the
+     same markup.
 
-  /* plain-text form of an answer (used for the JSON-LD sync check) */
-  function answerText(a) {
-    if (typeof a === 'string') return a;
-    var out = '';
-    for (var i = 0; i < a.length; i++) out += typeof a[i] === 'string' ? a[i] : a[i].text;
+     An answer is an array of parts: a string, or { text, href } for a link. */
+  function readFaq(host) {
+    var out = [];
+    var src = host.querySelector ? host.querySelector('.pff-src') : null;
+    if (!src) return out;
+    var qa = src.querySelectorAll('.pff-src-qa');
+    for (var i = 0; i < qa.length; i++) {
+      var h = qa[i].querySelector('h3'), p = qa[i].querySelector('p');
+      if (!h || !p) continue;
+      var parts = [];
+      for (var n = p.firstChild; n; n = n.nextSibling) {
+        if (n.nodeType === 1 && n.tagName === 'A') parts.push({ text: n.textContent, href: n.getAttribute('href') });
+        else parts.push(n.textContent);
+      }
+      out.push({ q: h.textContent.trim(), a: parts });
+    }
+    src.hidden = true;
     return out;
   }
 
@@ -246,6 +213,7 @@ window.initPfFaq = (function () {
 
     '.pff-panel{overflow:hidden;height:0;opacity:0;}',
     '.pff-panel[hidden]{display:none;}',
+    '.pff-src[hidden]{display:none;}',
     '.pff-panel-inner{padding:0 clamp(16px,3vw,40px) clamp(20px,2.4vw,26px) 0;max-width:62ch;}',
     '.pff-a{margin:0;font-size:clamp(14.5px,1.1vw,16px);font-weight:300;',
     '  line-height:1.62;letter-spacing:-0.003em;',
@@ -335,6 +303,7 @@ window.initPfFaq = (function () {
     if (!host || !host.appendChild) host = document.body;
     if (!host) return function () {};
 
+    var FAQ = readFaq(host);
     var id = 'pff' + (++uid);
     var styleEl = mountStyle();
 
@@ -371,8 +340,8 @@ window.initPfFaq = (function () {
     var grid = el('div', 'pff-grid');
     grid.appendChild(buildChrome(
       'FAQ',
-      'Questions worth asking',
-      'What merchants ask us before they connect a store. Short answers, no hedging.'
+      'Shopify pricing questions, answered',
+      'What merchants ask before they connect a store. The short answer comes first.'
     ));
 
     var list = el('ul', 'pff-list');
@@ -601,6 +570,5 @@ window.initPfFaq = (function () {
   }
 
   initPfFaq.CFG = CFG;          // tunables, reachable without a second global
-  initPfFaq.FAQ = FAQ.map(function (f) { return { q: f.q, a: answerText(f.a) }; });
   return initPfFaq;
 })();

@@ -8,7 +8,7 @@
    WHAT IT DOES
    The film starts as a card under one line of type. As the visitor
    scrolls, the page goes dark and the card opens until the film fills
-   the screen (on a tall phone, the full width). It stays there for most of a screen of scrolling, then it
+   the screen as far as its 16:9 frame allows, never cropped. It stays there for most of a screen of scrolling, then it
    lets go and scrolls away with the page.
 
    A small tab follows the cursor over the film. Clicking anywhere on the
@@ -39,9 +39,11 @@
   '.pfm-v{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;display:block;background:#02040c;will-change:top,left,width,height,opacity;}',
   '.pfm-hit{position:absolute;appearance:none;border:0;margin:0;padding:0;background:none;cursor:pointer;}',
   '.pfm-hit:focus-visible{outline:2px solid #d8f24b;outline-offset:-6px;}',
-  '.pfm-tab{position:absolute;left:0;top:0;z-index:3;display:inline-flex;align-items:center;gap:9px;padding:10px 16px 10px 12px;border-radius:999px;font:600 13px/1 var(--sans);letter-spacing:-.005em;white-space:nowrap;color:#0d1f00;background:#d8f24b;box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 10px 30px -8px rgba(0,0,0,.6);pointer-events:none;opacity:0;transition:opacity .25s ease;will-change:transform;}',
+  '.pfm-tab{position:absolute;left:0;top:0;z-index:3;display:inline-flex;align-items:center;gap:9px;padding:10px 16px 10px 12px;border-radius:999px;font:600 13px/1 var(--sans);letter-spacing:-.005em;white-space:nowrap;color:#0d1f00;background:#d8f24b;box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 10px 30px -8px rgba(0,0,0,.6);pointer-events:none;opacity:0;transition:opacity .25s ease,background-color .25s ease,color .25s ease,box-shadow .25s ease;will-change:transform;}',
+  '.pfm-tab.on{color:#d8f24b;background:#0a0d05;box-shadow:0 0 0 1.5px #d8f24b inset,0 10px 30px -8px rgba(0,0,0,.6);}',
+  '.pfm-tab.on i{background:#d8f24b;}',
   '.pfm-tab.vis{opacity:1;}',
-  '.pfm-tab i{flex:none;width:9px;height:17px;background:#0d1f00;-webkit-mask:url(mark.svg) center/contain no-repeat;mask:url(mark.svg) center/contain no-repeat;}',
+  '.pfm-tab i{flex:none;width:9px;height:17px;background:#0d1f00;transition:background-color .25s ease;-webkit-mask:url(mark.svg) center/contain no-repeat;mask:url(mark.svg) center/contain no-repeat;}',
   '.pfm-tab.still{left:50%;top:auto;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%)!important;}',
   '.pfm-cinema .pf-nav{opacity:0!important;pointer-events:none!important;}',
   '.pf-nav{transition:opacity .35s ease;}',
@@ -81,6 +83,7 @@
     function label() {
       var on = !v.muted && !v.paused;
       tabText.textContent = reduce && v.paused ? 'Play the film' : (on ? 'Audio on' : 'Audio off');
+      tab.classList.toggle('on', on);
       hit.setAttribute('aria-label', on ? 'Turn the film sound off' : 'Turn the film sound on');
       hit.setAttribute('aria-pressed', on ? 'true' : 'false');
     }
@@ -118,11 +121,12 @@
       var cw = Math.min(1344, vw - gut * 2), ch = Math.min(cw * 9 / 16, vh * 0.56);
       cw = Math.min(cw, ch * 16 / 9); ch = cw * 9 / 16;
       var top0 = Math.max(vh * 0.30, Math.min(vh * 0.42, vh - ch - vh * 0.08)), side0 = (vw - cw) / 2, bot0 = vh - top0 - ch;
-      // Where it ends: the whole screen, or the full width band on a tall phone.
-      var endH = vw / vh < 1 ? Math.min(vh, vw * 9 / 16) : vh;
-      var top1 = (vh - endH) / 2;
+      // Where it ends: the largest 16:9 frame the screen can hold, centred.
+      // The film is never cropped, so its captions stay whole on any shape.
+      var endW = Math.min(vw, vh * 16 / 9), endH = endW * 9 / 16;
+      var top1 = (vh - endH) / 2, side1 = (vw - endW) / 2;
       var k = 1 - g + e * 0.06;
-      var t = top1 + (top0 - top1) * k, b = top1 + (bot0 - top1) * k, s = side0 * k, rad = 26 * Math.min(1, k * 3);
+      var t = top1 + (top0 - top1) * k, b = top1 + (bot0 - top1) * k, s = side1 + (side0 - side1) * k, rad = 26 * Math.min(1, k * 3);
       var key = [t.toFixed(1), s.toFixed(1), b.toFixed(1), rad.toFixed(1), e.toFixed(3), g.toFixed(3)].join('|');
       if (key !== lastKey) {
         lastKey = key;

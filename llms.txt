@@ -1,0 +1,20 @@
+# Priceflag
+
+> Priceflag is a pricing tool for Shopify stores. It forecasts what a price change will do to orders and profit before the change goes live, rolls the new price out a few products at a time, and pauses the rollout if orders fall below the forecast, so the merchant decides what happens next.
+
+Key facts:
+
+- Every shopper sees the same price for the same product at every moment. Priceflag stages a price change by product and time. It never splits traffic and never shows different visitors different prices.
+- Forecasts are ranges with a plain-language break-even, fitted to the store's own Shopify order history (up to the last 180 days).
+- Nothing is applied without the merchant's approval by default. Applying changes without asking is opt-in per collection.
+- If orders fall below the forecast range, the rollout pauses and Priceflag recommends a next move. Nothing is reverted automatically.
+- Every price change is journaled next to the price it replaced, and can be undone in one action.
+- Setup takes about five minutes and needs no code. Subscription pricing is not supported yet.
+- The price review is free. Pricing for the app is not set yet.
+
+## Pages
+
+- [Home](https://priceflag.org/): what Priceflag does, how it works in three steps, and the full FAQ
+- [About](https://priceflag.org/about): who builds Priceflag
+- [Contact](https://priceflag.org/contact): hello@priceflag.org
+- [Legal](https://priceflag.org/legal): privacy policy, terms and security

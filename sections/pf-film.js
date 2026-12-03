@@ -38,7 +38,7 @@
   '.pfm-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#030818;}',
   '.pfm-h{position:absolute;left:0;right:0;top:0;margin:0;padding:clamp(72px,11vh,120px) clamp(14px,3.4vw,48px) 0;text-align:center;font-family:var(--serif);font-weight:400;font-size:clamp(28px,4vw,56px);line-height:1.08;letter-spacing:-.02em;text-wrap:balance;will-change:opacity,transform;}',
   '.pfm-v{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;display:block;background:#02040c;will-change:top,left,width,height,opacity;}',
-  '.pfm-hit{position:absolute;appearance:none;border:0;margin:0;padding:0;background:none;cursor:none;}',
+  '.pfm-hit{position:absolute;appearance:none;border:0;margin:0;padding:0;background:none;cursor:pointer;}',
   '.pfm-hit:focus-visible{outline:2px solid #d8f24b;outline-offset:-6px;}',
   '.pfm-tab{position:absolute;left:0;top:0;z-index:3;display:inline-flex;align-items:center;gap:9px;padding:10px 16px 10px 12px;border-radius:999px;font:600 13px/1 var(--sans);letter-spacing:-.005em;white-space:nowrap;color:#0d1f00;background:#d8f24b;box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 10px 30px -8px rgba(0,0,0,.6);pointer-events:none;opacity:0;transition:opacity .25s ease;will-change:transform;}',
   '.pfm-tab.vis{opacity:1;}',
@@ -81,7 +81,7 @@
 
     function label() {
       var on = !v.muted && !v.paused;
-      tabText.textContent = reduce && v.paused ? 'Play the film' : (on ? 'Sound on · click to mute' : 'Click for sound');
+      tabText.textContent = reduce && v.paused ? 'Play the film' : (on ? 'Audio on' : 'Audio off');
       hit.setAttribute('aria-label', on ? 'Turn the film sound off' : 'Turn the film sound on');
       hit.setAttribute('aria-pressed', on ? 'true' : 'false');
     }
@@ -150,7 +150,7 @@
     var tx = 0, ty = 0, cx = 0, cy = 0, following = false, rafId = 0;
     function follow() {
       cx += (tx - cx) * 0.2; cy += (ty - cy) * 0.2;
-      tab.style.transform = 'translate3d(' + (cx + 16).toFixed(1) + 'px,' + (cy + 18).toFixed(1) + 'px,0)';
+      tab.style.transform = 'translate3d(' + (cx + 20).toFixed(1) + 'px,' + (cy + 22).toFixed(1) + 'px,0)';
       rafId = following ? requestAnimationFrame(follow) : 0;
     }
     var onMove = function (ev) {

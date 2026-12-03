@@ -378,18 +378,21 @@
   .pf-foot a,.pf-foot a:visited,.pf-foot a:hover,.pf-foot a:focus{color:var(--pf-ink);text-decoration:none;}
   .pf-foot a:focus-visible{outline:2px solid #0d1f00;outline-offset:4px;border-radius:3px;}
   .pf-foot-top{display:flex;align-items:flex-start;justify-content:space-between;gap:calc(var(--u) * 40);}
-  .pf-foot-brand{display:flex;align-items:flex-end;gap:calc(var(--u) * 26);min-width:0;font-size:calc(var(--u) * 176);}
+  /* The climber stands on the wordmark's baseline and is as tall as its
+     capitals; the tagline starts under the P. */
+  .pf-foot-brand{--g:calc(var(--u) * 26);display:flex;flex-direction:column;align-items:flex-start;min-width:0;font-size:calc(var(--u) * 176);}
+  .pf-foot-lock{display:flex;align-items:baseline;gap:var(--g);min-width:0;}
   .pf-foot-climber{
-    flex:none;width:.43em;height:.8em;margin-bottom:.1em;background:#0d1f00;
-    -webkit-mask:url(mark.svg) center/contain no-repeat;mask:url(mark.svg) center/contain no-repeat;
+    flex:none;width:.4em;height:.74em;background:#0d1f00;
+    -webkit-mask:url(mark.svg) center bottom/contain no-repeat;mask:url(mark.svg) center bottom/contain no-repeat;
   }
-  .pf-foot-lock{display:flex;flex-direction:column;align-items:flex-start;min-width:0;}
   .pf-foot-word{
     display:block;font-family:'Hedvig Letters Serif',Georgia,Cambria,'Times New Roman',serif;
     font-weight:400;font-size:1em;line-height:.91;letter-spacing:-.04em;white-space:nowrap;
   }
+  .pf-foot-tagrow{padding-left:calc(.4em + var(--g) + .012em);margin-top:-.045em;}
   .pf-foot-tag{
-    margin:-.045em 0 0;display:flex;align-items:center;gap:.3em;
+    margin:0;display:flex;align-items:center;gap:.3em;
     font-family:'Hedvig Letters Serif',Georgia,Cambria,'Times New Roman',serif;
     font-weight:400;font-size:.193em;line-height:1.18;letter-spacing:-.01em;white-space:nowrap;
   }
@@ -431,8 +434,9 @@
     .pf-foot{padding-bottom:30vw;}
     .pf-foot-inner{padding:clamp(26px,5vw,44px) clamp(18px,4.4vw,48px) 0;}
     .pf-foot-top{flex-direction:column;gap:clamp(26px,5vw,44px);}
-    .pf-foot-brand{font-size:clamp(58px,16.4vw,150px);gap:.13em;}
-    .pf-foot-tag{font-size:max(.193em,17px);margin-top:9px;}
+    .pf-foot-brand{--g:.13em;font-size:clamp(58px,16.4vw,150px);}
+    .pf-foot-tagrow{margin-top:9px;}
+    .pf-foot-tag{font-size:max(.193em,17px);}
     .pf-foot-nav{padding-top:0;gap:clamp(40px,12vw,96px);}
     .pf-foot-col{gap:14px;}
     .pf-foot-acts{width:clamp(150px,40vw,190px);gap:16px;}
@@ -793,11 +797,11 @@
   <div class="pf-foot-inner" ref="{{ footerInnerRef }}" data-enter="1">
     <div class="pf-foot-top">
       <div class="pf-foot-brand">
-        <span class="pf-foot-climber" aria-hidden="true"></span>
         <div class="pf-foot-lock">
+          <span class="pf-foot-climber" aria-hidden="true"></span>
           <a class="pf-foot-word" href="#" data-pf-go="top">Priceflag</a>
-          <p class="pf-foot-tag"><span>A tool for</span><svg viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M388.3 104.1a4.66 4.66 0 0 0-4.4-4c-2 0-37.2-.8-37.2-.8s-21.6-20.8-29.6-28.8V503.2L442.8 472S388.7 106.5 388.3 104.1zM288.7 70.5a116.67 116.67 0 0 0-7.2-17.6C271 32.9 255.4 22 237 22a15 15 0 0 0-4 .4c-.4-.8-1.2-1.2-1.6-2C223.4 11.6 213 7.6 200.6 8c-24 .8-48 18-67.3 48.8-13.6 21.6-24 48.8-26.8 70.1-27.6 8.4-46.8 14.4-47.2 14.8-14 4.4-14.4 4.8-16 18C42.1 169.6 5 456.8 5 456.8L307.9 509V65.7a41.66 41.66 0 0 0-4.4.4S297.9 67.7 288.7 70.5zM233.4 87.7c-16 4.8-33.6 10.4-50.8 15.6 4.8-18.8 14.4-37.6 25.6-50 4.4-4.4 10.4-9.6 17.2-12.8C232.2 54.9 233.8 74.1 233.4 87.7zM200.6 24.4A27.48 27.48 0 0 1 215 28c-6.4 3.2-12.8 8.4-18.8 14.4-15.2 16.4-26.8 42-31.6 66.5-14.4 4.4-28.8 8.8-42 12.8C131.3 83.3 163.8 25.2 200.6 24.4zM154.2 244.6c1.6 25.6 69.3 31.2 73.3 91.7 2.8 47.6-25.2 80.1-65.7 82.5-48.8 3.2-75.7-25.6-75.7-25.6l10.4-44s26.8 20.4 48.4 18.8c14-.8 19.2-12.4 18.8-20.4-2-33.6-57.2-31.6-60.9-86.9-3.2-46.4 27.2-93.3 94.5-97.7 26-1.6 39.2 4.8 39.2 4.8L221.4 225.4s-17.2-8-37.6-6.4C154.2 221 153.8 239.8 154.2 244.6zM249.4 82.9c0-12.4-1.6-30-7.6-44.8 19.6 3.6 29.2 25.6 33.2 38.8C267.4 79.3 258.6 81.7 249.4 82.9z"></path></svg><span>Shopify &amp; more</span></p>
         </div>
+        <div class="pf-foot-tagrow"><p class="pf-foot-tag"><span>A tool for</span><svg viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M388.3 104.1a4.66 4.66 0 0 0-4.4-4c-2 0-37.2-.8-37.2-.8s-21.6-20.8-29.6-28.8V503.2L442.8 472S388.7 106.5 388.3 104.1zM288.7 70.5a116.67 116.67 0 0 0-7.2-17.6C271 32.9 255.4 22 237 22a15 15 0 0 0-4 .4c-.4-.8-1.2-1.2-1.6-2C223.4 11.6 213 7.6 200.6 8c-24 .8-48 18-67.3 48.8-13.6 21.6-24 48.8-26.8 70.1-27.6 8.4-46.8 14.4-47.2 14.8-14 4.4-14.4 4.8-16 18C42.1 169.6 5 456.8 5 456.8L307.9 509V65.7a41.66 41.66 0 0 0-4.4.4S297.9 67.7 288.7 70.5zM233.4 87.7c-16 4.8-33.6 10.4-50.8 15.6 4.8-18.8 14.4-37.6 25.6-50 4.4-4.4 10.4-9.6 17.2-12.8C232.2 54.9 233.8 74.1 233.4 87.7zM200.6 24.4A27.48 27.48 0 0 1 215 28c-6.4 3.2-12.8 8.4-18.8 14.4-15.2 16.4-26.8 42-31.6 66.5-14.4 4.4-28.8 8.8-42 12.8C131.3 83.3 163.8 25.2 200.6 24.4zM154.2 244.6c1.6 25.6 69.3 31.2 73.3 91.7 2.8 47.6-25.2 80.1-65.7 82.5-48.8 3.2-75.7-25.6-75.7-25.6l10.4-44s26.8 20.4 48.4 18.8c14-.8 19.2-12.4 18.8-20.4-2-33.6-57.2-31.6-60.9-86.9-3.2-46.4 27.2-93.3 94.5-97.7 26-1.6 39.2 4.8 39.2 4.8L221.4 225.4s-17.2-8-37.6-6.4C154.2 221 153.8 239.8 154.2 244.6zM249.4 82.9c0-12.4-1.6-30-7.6-44.8 19.6 3.6 29.2 25.6 33.2 38.8C267.4 79.3 258.6 81.7 249.4 82.9z"></path></svg><span>Shopify &amp; more</span></p></div>
       </div>
 
       <nav class="pf-foot-nav" aria-label="Footer">

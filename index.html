@@ -751,9 +751,10 @@
     gap:14px 24px;flex-wrap:wrap;width:100%;color:#f3ecde;
   }
   /* Inception badge: full strength and large enough to read at a glance. */
-  .pf-badge{display:inline-flex;flex:none;transition:transform .2s ease;}
+  .pf-badge{display:inline-flex;align-items:center;gap:10px;flex:none;color:inherit;text-decoration:none;transition:transform .2s ease;}
+  .pf-badge-by{font:600 11px/1 'Inter Tight','Inter',system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;color:rgba(243,236,222,.82);}
   .pf-badge:hover,.pf-badge:focus-visible{transform:translateY(-1px);}
-  .pf-badge img{display:block;width:auto;height:clamp(40px,3.6vw,52px);}
+  .pf-badge img{display:block;width:auto;height:clamp(32px,2.9vw,42px);}
   .pf-hero-foot .pf-badge{filter:drop-shadow(0 1px 10px rgba(3,8,24,0.8));}
   .pf-badge:focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:3px;}
   .pf-works{
@@ -773,7 +774,9 @@
     .pf-sub{font-size:16px;text-shadow:0 1px 4px rgba(3,8,24,0.95),0 1px 16px rgba(3,8,24,0.8)!important;}
     .pf-hero-foot{margin-top:auto;}
     .pf-works{font-size:14px;}
-    .pf-badge img{height:36px;}
+    .pf-badge img{height:30px;}
+    .pf-badge{gap:8px;}
+    .pf-badge-by{font-size:10px;}
   }
   @media (max-width:767px) and (max-height:700px){
     .pf-sub{display:none;}
@@ -842,7 +845,7 @@
           </div>
           <div class="pf-hero-foot">
             <div class="pf-works"><span class="pf-works-label">Works with</span><span ref="{{ heroLogosRef }}" class="pf-hero-logos" data-pf-section="hero-logos"></span><span>Shopify &amp; more</span></div>
-            <a class="pf-badge" href="https://www.nvidia.com/en-us/startups/" target="_blank" rel="noopener noreferrer"><img src="uploads/nvidia-inception-light.png" alt="Member of NVIDIA Inception Program" width="934" height="330" decoding="async"></a>
+            <a class="pf-badge" href="https://www.nvidia.com/en-us/startups/" target="_blank" rel="noopener noreferrer"><span class="pf-badge-by">Backed by</span><img src="uploads/nvidia-inception-light.png" alt="NVIDIA Inception Program" width="934" height="330" decoding="async"></a>
           </div>
         </div>
       </div>

@@ -28,6 +28,8 @@
   '.pfb-p{margin:0;font-size:clamp(15px,1.3vw,18px);line-height:1.55;color:rgba(243,236,222,.86);max-width:27em;}',
   '.pfb-form{flex:none;width:min(100%,420px);display:flex;flex-direction:column;gap:14px;padding:clamp(20px,2.4vw,30px);border-radius:22px;background:var(--paper);color:var(--ink);box-shadow:0 0 0 1px rgba(13,31,0,.45),0 30px 60px -24px rgba(0,0,0,.7);}',
   '.pfb-key{appearance:none;cursor:pointer;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:10px;height:58px;border:1.5px solid var(--ink);border-radius:16px;font:800 17px/22px var(--tight);color:var(--ink);background:linear-gradient(180deg,#E9FA8A 0%,#D8F24B 46%,#C2DE2E 100%) border-box;box-shadow:inset 0 2px 0 rgba(255,255,255,.75),inset 0 -3px 0 rgba(13,31,0,.16),0 4px 0 var(--ink);transition:transform .12s ease,box-shadow .12s ease,filter .2s ease;}',
+  /* the page sets a:hover{color:lime} globally, which would hide this label */
+  '.pfb a.pfb-key,.pfb a.pfb-key:hover,.pfb a.pfb-key:focus,.pfb a.pfb-key:visited{color:var(--ink);}',
   '.pfb-key:hover{filter:brightness(1.04);transform:translateY(-1px);}',
   '.pfb-key:active{transform:translateY(3px);box-shadow:inset 0 2px 0 rgba(255,255,255,.5),inset 0 -1px 0 rgba(13,31,0,.16),0 1px 0 var(--ink);}',
   '.pfb-key:focus-visible{outline:2px solid var(--ink);outline-offset:3px;}',

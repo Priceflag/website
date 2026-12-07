@@ -9,18 +9,17 @@
    on the right.
 
    WHERE THE FORM GOES
-   There is no server behind this site, so by default the form opens the
-   visitor's own mail app with the request already written, addressed to
-   MAIL_TO. Nothing is sent from the page and nothing is stored.
-   To post to a real endpoint instead (a booking tool, a form service),
-   set ENDPOINT to its URL: the three fields are sent as JSON and the
-   visitor is told truthfully whether it landed.
+   The form posts the three fields as JSON to ENDPOINT (api/demo.js, which
+   emails the request to the team) and tells the visitor truthfully
+   whether it landed. If that fails for any reason, it falls back to
+   opening the visitor's own mail app with the request already written,
+   addressed to MAIL_TO. With ENDPOINT empty it only does the fallback.
    ===================================================================== */
 (function () {
   'use strict';
 
   var MAIL_TO = 'hello@priceflag.org';
-  var ENDPOINT = '';
+  var ENDPOINT = '/api/demo';
 
   var CSS = [
   '.pfb{--paper:#F3ECDE;--raised:#FAF6EC;--ink:#0D1F00;--soft:#4A5540;--rule:#CFC6B1;--serif:"Hedvig Letters Serif",Georgia,Cambria,"Times New Roman",serif;--sans:"Inter",system-ui,"Helvetica Neue",Arial,sans-serif;--tight:"Inter Tight","Inter",system-ui,sans-serif;',
@@ -68,6 +67,7 @@
         '<label class="pfb-f">Your name<input name="name" type="text" autocomplete="name" required maxlength="80"></label>' +
         '<label class="pfb-f">Email<input name="email" type="email" autocomplete="email" inputmode="email" required maxlength="120" placeholder="you@yourstore.com"></label>' +
         '<label class="pfb-f">Store address<input name="store" type="text" autocomplete="url" inputmode="url" maxlength="120" placeholder="yourstore.com"></label>' +
+        '<input name="company" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">' +
         '<button type="submit" class="pfb-key">Book a demo</button>' +
         '<p class="pfb-msg" role="status" aria-live="polite"></p>' +
         '<p class="pfb-note">We reply within a day. Or write to <a href="mailto:' + MAIL_TO + '">' + MAIL_TO + '</a>.</p>' +
@@ -86,18 +86,22 @@
       e.preventDefault();
       msg.textContent = '';
       if (!check()) return;
-      var data = { name: val('name'), email: val('email'), store: val('store') };
+      var data = { name: val('name'), email: val('email'), store: val('store'), company: val('company') };
+      function viaMail() {
+        var body = 'Hi Priceflag,\n\nI would like a demo.\n\nName: ' + data.name + '\nEmail: ' + data.email + (data.store ? '\nStore: ' + data.store : '') + '\n';
+        window.location.href = 'mailto:' + MAIL_TO + '?subject=' + encodeURIComponent('Demo request') + '&body=' + encodeURIComponent(body);
+        msg.textContent = 'Your mail app should open with the request ready to send. If it does not, write to ' + MAIL_TO + '.';
+      }
       if (ENDPOINT) {
         key.disabled = true;
+        msg.textContent = 'Sending…';
         fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
           .then(function (r) { if (!r.ok) throw new Error('bad status'); msg.textContent = 'Thanks. We will write back within a day.'; form.reset(); })
-          .catch(function () { msg.textContent = 'That did not go through. Please write to ' + MAIL_TO + '.'; })
+          .catch(function () { viaMail(); })
           .then(function () { key.disabled = false; });
         return;
       }
-      var body = 'Hi Priceflag,\n\nI would like a demo.\n\nName: ' + data.name + '\nEmail: ' + data.email + (data.store ? '\nStore: ' + data.store : '') + '\n';
-      window.location.href = 'mailto:' + MAIL_TO + '?subject=' + encodeURIComponent('Demo request') + '&body=' + encodeURIComponent(body);
-      msg.textContent = 'Your mail app should open with the request ready to send.';
+      viaMail();
     }
     form.addEventListener('submit', onSubmit);
 
